@@ -258,13 +258,20 @@
 
         var next = document.getElementById("next-scene-btn");
 
-        // 最後のシーンでは押さずに、オートをOFFにする
-        if (isLastScene() || /終了する/.test(next.textContent)) {
+        // すでに「終了する」なら、押さずにオートをOFF(勝手にリロードしない)
+        if (/終了する/.test(next.textContent)) {
           setMode(0);
           return;
         }
 
         next.click();
+
+        // 今のクリックで「終了する」に変わったら、すぐOFF
+        if (/終了する/.test(next.textContent)) {
+          setMode(0);
+          return;
+        }
+
         // セリフが変わらないシーンでも止まらないよう、念のため次を予約する
         schedule(readingDelay());
       }, delay);

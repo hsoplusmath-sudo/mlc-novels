@@ -74,61 +74,20 @@
 
 <script>
 window.addEventListener('load', function() {
-    (function($) {
-    // レッスンスタートボタンの処理
-    $('#start-lesson-btn-normal').on('click', function() {
-        if (typeof startSelectedStage === "function") {
-            $('#stage-selector').hide();
-            $('#game-stage-area').show();
-            $('#game-message-window').show();
-            $('#game-control-bar').show();
-            startSelectedStage('jinja_normal', false, '', 'jinja');
-        } else {
-            alert("ゲームエンジンが読み込まれていません。");
-        }
-    });
-})(jQuery);
 
-});
-</script>
+    function bindStage(buttonId, route, isLocked, password) {
+        document.getElementById(buttonId).addEventListener('click', function() {
+            if (typeof startSelectedStage !== "function") {
+                alert("ゲームエンジンが読み込まれていません。");
+                return;
+            }
+            startSelectedStage(route, isLocked, password, 'jinja');
+        });
+    }
 
-<script>
-window.addEventListener('load', function() {
-    (function($) {
-    // レッスンスタートボタンの処理
-    $('#start-lesson-btn').on('click', function() {
-        if (typeof startSelectedStage === "function") {
-            $('#stage-selector').hide();
-            $('#game-stage-area').show();
-            $('#game-message-window').show();
-            $('#game-control-bar').show();
-            startSelectedStage('jinja_opening', false, '', 'jinja');
-        } else {
-            alert("ゲームエンジンが読み込まれていません。");
-        }
-    });
-})(jQuery);
-
-});
-</script>
-
-<script>
-window.addEventListener('load', function() {
-    (function($) {
-    // レッスンスタートボタンの処理
-    $('#secret-stage-btn').on('click', function() {
-        if (typeof startSelectedStage === "function") {
-            $('#stage-selector').hide();
-            $('#game-stage-area').show();
-            $('#game-message-window').show();
-            $('#game-control-bar').show();
-            startSelectedStage('laststage', true, 'hitonotame', 'jinja');
-        } else {
-            alert("ゲームエンジンが読み込まれていません。");
-        }
-    });
-})(jQuery);
-
+    bindStage('start-lesson-btn-normal', 'jinja_normal',  false, '');
+    bindStage('start-lesson-btn',        'jinja_opening', false, '');
+    bindStage('secret-stage-btn',        'laststage',     true,  'hitonotame');
 });
 </script>
 

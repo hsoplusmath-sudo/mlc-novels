@@ -568,41 +568,20 @@ function startSelectedStage(
                 "このステージを解放するには、パスワードを入力してください："
             );
 
-
-        if (
-            userInput ===
-            password
-        ) {
-
-            alert(
-                "🔑 パスワード認証成功！ストーリーを開始します。"
-            );
-
-
-            currentRoute =
-                targetRoute;
-
-        } else if (
-            userInput !== null
-        ) {
-
-            alert(
-                "❌ パスワードが違います。正しいパスワードを入力してください。"
-            );
-
-
-            return;
-
-        } else {
-
-            return;
+        // キャンセルはトップ画面のまま
+        if (userInput === null) {
+            return false;
         }
 
-    } else {
-
-        currentRoute =
-            targetRoute;
+        // 間違いもトップ画面のまま
+        if (userInput !== password) {
+            alert("❌ パスワードが違います。");
+            return false;
+        }
     }
+
+    currentRoute =
+        targetRoute;
 
 
     currentChapter =

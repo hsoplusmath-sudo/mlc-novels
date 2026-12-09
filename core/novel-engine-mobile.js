@@ -714,32 +714,8 @@ function advanceStory() {
      * ★旧版維持
      */
 
-    if (
-        currentData &&
-        currentData.completeStepId
-    ) {
-
-        if (
-            typeof saveUserProgressToServer ===
-            "function"
-        ) {
-
-            saveUserProgressToServer(
-                currentData.completeStepId
-            );
-
-
-            console.log(
-                "🏁 [Story Progress] 完了:",
-                currentData.completeStepId
-            );
-
-        } else {
-
-            console.error(
-                "⚠️ progress-sync.js の saveUserProgressToServer() が見つかりません。"
-            );
-        }
+    if (currentData && currentData.completeStepId) {
+        completeStep(currentData.completeStepId);
     }
 
 
@@ -1319,6 +1295,8 @@ function renderScene() {
                 btn.onclick =
                     () => {
 
+                        completeStep(currentData.completeStepId);
+
                         if (
                             ch.count
                         ) {
@@ -1507,62 +1485,8 @@ window.checkNovelCondition =
  * ==========================================================================
  */
 
-function updateEmaCount(requiredEmaIds) {
-
-    if (!Array.isArray(requiredEmaIds)) {
-
-        console.warn(
-            "⚠️ requiredEmaIds は配列で指定してください。"
-        );
-
-        storyCounters.emaCount = 0;
-        storyCounters.emaRequired = 0;
-
-        return 0;
-    }
-
-    // 重複IDは1つとして扱う
-    const uniqueIds = [
-        ...new Set(requiredEmaIds)
-    ];
-
-    // 所持済みの絵馬を抽出
-    const ownedIds = uniqueIds.filter(
-        id =>
-            localStorage.getItem(id) === "completed"
-    );
-
-    // カウンターに反映
-    storyCounters.emaCount =
-        ownedIds.length;
-
-    storyCounters.emaRequired =
-        uniqueIds.length;
-
-    // 全必要絵馬を所持しているか
-    storyCounters.emaComplete =
-        ownedIds.length >= uniqueIds.length
-            ? 1
-            : 0;
-
-    console.log(
-        "⛩️ [Ema Count]",
-        {
-            emaCount: storyCounters.emaCount,
-            emaRequired: storyCounters.emaRequired,
-            emaComplete: storyCounters.emaComplete,
-            ownedIds: ownedIds,
-            missingIds: uniqueIds.filter(
-                id => !ownedIds.includes(id)
-            )
-        }
-    );
-
-    return ownedIds.length;
-}
 
 // 外部から呼び出せるようにする
-window.updateEmaCount = updateEmaCount;
 
 
 /**
@@ -1622,32 +1546,3 @@ window.closeCustomModal = closeCustomModal;
  * カスタムHTMLポップアップ内のボタン制御（進捗ID発行 ＆ 自動クローズ）
  * ==========================================================================
  */
-document.addEventListener('click', function(e) {
-    // クリックされた要素、またはその親にある .complete-step-btn を探す
-    const btn = e.target.closest('.complete-step-btn');
-    if (!btn) return;
-
-    // 1. data-step-id (または data-complete-id) を取得して進捗を発行（保存）
-    const stepId = btn.getAttribute('data-step-id') || btn.getAttribute('data-complete-id');
-    
-    if (stepId) {
-        localStorage.setItem(stepId, "completed");
-        console.log("🏁 [Popup Progress] 完了ID発行:", stepId);
-
-        // サーバー同期関数があれば実行
-        if (typeof saveUserProgressToServer === "function") {
-            saveUserProgressToServer(stepId);
-        }
-
-        // 現在のチャプターに紐づく絵馬リストがあれば、カウンターを即時再計算する
-        if (typeof updateEmaCount === "function" && window.storyFlow && window.storyFlow[currentChapter]) {
-            const chapterData = window.storyFlow[currentChapter];
-            if (chapterData && Array.isArray(chapterData.requiredEma)) {
-                updateEmaCount(chapterData.requiredEma);
-            }
-        }
-    }
-
-    // 2. 自動的にモーダルを閉じる
-    closeCustomModal();
-});

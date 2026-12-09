@@ -99,6 +99,11 @@
             });
         });
 
+        // 進行状況の保存・その他Idイベントの読み込み
+        await loadScript(new URL("progress-sync.js", coreUrl).href);
+        await loadScript(new URL("novel-common.js", coreUrl).href);
+
+
         // ③ ゲームエンジン
         const engineFile = isMobile ? "novel-engine-mobile.js" : "novel-engine.js";
         await loadScript(new URL(engineFile, coreUrl).href);

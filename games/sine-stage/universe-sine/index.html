@@ -2,7 +2,7 @@
 <html lang="ja">
 
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>月まではどれくらい？｜ますレッスン教室</title>
+  <title>眠りたい！！宇宙が気になりすぎる！？｜ますレッスン教室</title>
   <style>html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }</style>
 </head>
 <body>
@@ -16,11 +16,11 @@
 
 <div id="stage-selector" class="selector-screen" style="background-image: url('../../../assets/bg/bg_night-sky.webp');">
     <div class="novel-content-wrapper">
-    <div class="novel-top-title">月まではどれくらい？</div>
+    <div class="novel-top-title">眠りたい！！宇宙が気になりすぎる！？</div>
     <p class="novel-top-subtitle">今をまなぶ、ますレッスン🎵</p>
     <div class="stage-menu-list">
         <button id="start-lesson-btn" class="menu-btn active-stage">
-          <span class="moving-arrow">→</span> レッスンスタート
+          <span class="moving-arrow">→</span> ちょっと覗いてみる！
         </button>
     </div>
     </div>
@@ -64,24 +64,20 @@
 }
 </style>
 
-
 <script>
 window.addEventListener('load', function() {
-    (function($) {
-    // レッスンスタートボタンの処理
-    $('#start-lesson-btn').on('click', function() {
-        if (typeof startSelectedStage === "function") {
-            $('#stage-selector').hide();
-            $('#game-stage-area').show();
-            $('#game-message-window').show();
-            $('#game-control-bar').show();
-            startSelectedStage('test_start', false, '', 'moon-test');
-        } else {
-            alert("ゲームエンジンが読み込まれていません。");
-        }
-    });
-})(jQuery);
 
+    function bindStage(buttonId, route, isLocked, password) {
+        document.getElementById(buttonId).addEventListener('click', function() {
+            if (typeof startSelectedStage !== "function") {
+                alert("ゲームエンジンが読み込まれていません。");
+                return;
+            }
+            startSelectedStage(route, isLocked, password, 'universe-sine');
+        });
+    }
+
+    bindStage('start-lesson-btn', 'msg_welcome',  false, '');
 });
 </script>
 

@@ -1,92 +1,399 @@
-// ==== 分岐テスト用（短縮版）====
-// 開始: startSelectedStage('test_start', false, '', 'moon-test')
-if (!window.storyFlow) { window.storyFlow = {}; }
 
-window.storyFlow["moon-test"] = {
+if (!window.storyFlow) {
+    window.storyFlow = {};
+}
 
-  // ① 普通の分岐（3つ）
-  test_start: [
-    {
-      name: "うさこ",
-      text: "月までの距離、どうやって調べる？",
-      speaker: "usako",
-      showImgId: "img-usako-normal",
-      posClass: "right-chara",
-      bg: "night-sky",
-      choices: [
-        { text: "直接測る",         nextRoute: "route_direct" },  // IDなし
-        { text: "月を見ながら考える", nextRoute: "route_wisdom" }, // ID: test-wisdom
-        { text: "だいたいで予想する", nextRoute: "route_guess" }   // ID: test-guess
-      ]
-    }
-  ],
+window.storyFlow["universe-sine"] = {
 
-  route_direct: [
-    {
-      name: "ぶきようくん",
-      text: "（直接測るルート）メジャーじゃ届かないよ！",
-      speaker: "bukiyou",
-      showImgId: "img-bukiyokun-hard",
-      posClass: "left-chara",
-      nextRoute: "hub"            // IDは発行しない
-    }
-  ],
+    /* =========================================
+       INTRO：共通の導入
+       ========================================= */
+    msg_welcome: [
+        {
+            name: "うさこ",
+            text: "ふぁ〜。もう寝よ。",
+            speaker: "usako",
+            bg: "night-sky",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara",
+            bgm: "shizukana-tikurin"
+        },
+        {
+            name: "うさこ",
+            text: "……あと5分だけ。",
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
+        },
+        {
+            name: "うさこ",
+            text: "あ、宇宙の動画だ。",
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
+        },
+        {
+            name: "動画のナレーション",
+            text: "月までの距離って、どうやって測ったと思いますか？"
+        },
+        {
+            name: "うさこ",
+            text: "えっ？ 月までの距離？",
+            speaker: "usako",
+            showImgId: "img-usako-shocked",
+            posClass: "left-chara"
+        },
+        {
+            name: "動画のナレーション",
+            text: "実は、地球の大きさも、ある方法で測ることができるんです。"
+        },
+        {
+            name: "うさこ",
+            text: "ええっ！？ ちょっと待って。どういうこと？",
+            speaker: "usako",
+            showImgId: "img-usako-epiphany",
+            posClass: "left-chara",
 
-  route_wisdom: [
-    {
-      name: "ヒーロー",
-      text: "（角度ルート）2人で月を見て、角度を測ろう！",
-      speaker: "hero",
-      showImgId: "img-hero-happy",
-      posClass: "center-chara",
-      completeStepId: "test-wisdom",   // このシーンの「次へ」で保存
-      nextRoute: "hub"
-    }
-  ],
+            // 4つのLessonをすべて修了していればTrue Endへ
+            branch: [
+                {
+                    if: {
+                        has: [
+                            "moon-distance",
+                            "sine-def",
+                            "earth-size",
+                            "pyramid-tangent"
+                        ]
+                    },
+                    nextRoute: "true_opening"
+                }
+            ],
+            elseRoute: "first_opening"
+        }
+    ],
 
-  route_guess: [
-    {
-      name: "うさこ",
-      text: "（予想ルート）んーと、3万キロくらい？",
-      speaker: "usako",
-      showImgId: "img-usako-normal",
-      posClass: "right-chara",
-      completeStepId: "test-guess",    // このシーンの「次へ」で保存
-      nextRoute: "hub"
-    }
-  ],
 
-  // ② 同じ選択肢画面（3つとも条件付き）
-  hub: [
-    {
-      name: "ヒーロー",
-      text: "さて、ここからはどうする？",
-      speaker: "hero",
-      showImgId: "img-hero-happy",
-      posClass: "center-chara",
-      choices: [
-        // 隠す(A)：test-wisdom を持っていないと出ない
-        { text: "角度の話をする",
-          nextRoute: "end_a",
-          showIf: { has: "test-wisdom" } },
+    /* =========================================
+       FIRST PLAY：最初の夜
+       ========================================= */
+    first_opening: [
+        {
+            name: "うさこ",
+            text: "月って、あんなに遠くにあるのに……。",
+            speaker: "usako",
+            bg: "night-sky",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
+        },
+        {
+            name: "うさこ",
+            speaker: "usako",
+            text: "どうして距離が分かるんだろう。",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
+        },
+        {
+            name: "うさこ",
+            speaker: "usako",
+            text: "地球の大きさも分かるって、どういうこと？",
+            showImgId: "img-usako-sad",
+            posClass: "left-chara"
+        },
+        {
+            name: "ぶきようくん",
+            speaker: "bukiyokun",
+            text: "……まだ起きてたの？",
+            showImgId: "img-bukiyokun-hard",
+            posClass: "right-chara"
+        },
+        {
+            name: "うさこ",
+            text: "ねえ、月までの距離って知ってる？",
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
+        },
+        {
+            name: "ぶきようくん",
+            text: "知らないなあ。"
+        },
+        {
+            name: "うさこ",
+            speaker: "usako",
+            text: "だよね……。"
+        },
+        {
+            name: "ぶきようくん",
+            speaker: "bukiyokun",
+            text: "でも、そんなこと知ってどうするの？",
+            showImgId: "img-bukiyokun-hard",
+            posClass: "right-chara"
+        },
+        {
+            name: "うさこ",
+            text: "え……。うーん。別に、何かに使うわけじゃないけど。",
+            speaker: "usako",
+            showImgId: "img-usako-sad",
+            posClass: "left-chara"
+        },
+        {
+            name: "うさこ",
+            text: "でも、気にならない？",
+            speaker: "usako",
+            showImgId: "img-usako-epiphany",
+            posClass: "left-chara"
+        },
+        {
+            name: "ぶきようくん",
+            text: "まあ、ちょっと気になるかも。"
+        },
+        {
+            name: "うさこ",
+            text: "でしょ！！",
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
+        },
+        {
+            name: "うさこ",
+            text: "私、数学ってちょっと苦手なんだけどな。",
+            speaker: "usako",
+            showImgId: "img-usako-sad",
+            posClass: "left-chara"
+        },
+        {
+            name: "うさこ",
+            text: "でも、こういうことが分かるようになったら、面白そう。",
+            speaker: "usako",
+            showImgId: "img-usako-epiphany",
+            posClass: "left-chara"
+        },
+        {
+            name: "ぶきようくん",
+            text: "学校の数学と関係あるのかな？",
+            showImgId: "img-bukiyokun-hard",
+            posClass: "right-chara"
+        },
+        {
+            name: "うさこ",
+            text: "どうなんだろう。",
+            speaker: "usako"
+        },
+        {
+            name: "うさこ",
+            text: "もし、自分で調べられるようになったら……。",
+            speaker: "usako",
+            showImgId: "img-usako-epiphany",
+            posClass: "left-chara"
+        },
+        {
+            name: "うさこ",
+            text: "月を見るのも、今までと違って見えるのかな。",
+            speaker: "usako"
+        },
+        {
+            name: "ぶきようくん",
+            text: "うさこ、なんだか楽しそうだね。",
+            showImgId: "img-bukiyokun-hard",
+            posClass: "right-chara"
+        },
+        {
+            name: "うさこ",
+            text: "うん！ ちょっと、自分でもやってみたい！",
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
+        },
+        {
+            name: "ぶきようくん",
+            text: "でも、難しかったらどうする？"
+        },
+        {
+            name: "うさこ",
+            text: "そのときは、一緒に考えたらいいじゃん。",
+            speaker: "usako",
+            showImgId: "img-usako-epiphany",
+            posClass: "left-chara"
+        },
+        {
+            name: "ぶきようくん",
+            text: "それなら、ぼくもやってみようかな。"
+        },
+        {
+            name: "うさこ",
+            text: "よし。なんだか楽しみになってきた！",
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
+        },
+        {
+            name: "うさこ",
+            text: "……あ。",
+            speaker: "usako",
+            showImgId: "img-usako-shocked",
+            posClass: "left-chara"
+        },
+        {
+            name: "うさこ",
+            speaker: "usako",
+            text: "もうこんな時間！？"
+        },
+        {
+            name: "ぶきようくん",
+            text: "結局、眠れなかったね。",
+            showImgId: "img-bukiyokun-hard",
+            posClass: "right-chara"
+        },
+        {
+            name: "うさこ",
+            speaker: "usako",
+            text: "うん。でも、明日が楽しみ！",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara",
+            completeStepId: "universe-sine_goal"
+        },
+        {
+            name: "うさこ",
+            text: "月までの距離かあ……。どうやって測るんだろう。",
+            speaker: "usako",
+            showImgId: "img-usako-epiphany",
+            posClass: "left-chara"
+        },
+        {
+            name: "うさこ",
+            text: "……おやすみなさい。",
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
+        }
+    ],
 
-        // 🔒(B)＋専用文言：2つとも持っていないと押せない
-        { text: "2人で答え合わせをする",
-          nextRoute: "end_b",
-          showIf: { has: ["test-wisdom", "test-guess"] },
-          locked: true,
-          lockedText: "？？？（2つの道を通ると…）" },
 
-        // 🔒(B)・文言そのまま：どちらか持っていれば押せる
-        { text: "予想か角度、どちらかを経験した人の話",
-          nextRoute: "end_c",
-          showIf: { any: [ { has: "test-wisdom" }, { has: "test-guess" } ] },
-          locked: true }
-      ]
-    }
-  ],
+    /* =========================================
+       TRUE END：4つのLessonを終えたあとの夜
+       ========================================= */
+    true_opening: [
+        {
+            name: "うさこ",
+            text: "……あのときも、こんな夜だったな。",
+            speaker: "usako",
+            bg: "night-sky",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
+        },
+        {
+            name: "うさこ",
+            speaker: "usako",
+            text: "スマホで宇宙の動画を見て、月のことが気になって……。"
+        },
+        {
+            name: "うさこ",
+            speaker: "usako",
+            text: "あのときは、どうして月までの距離が分かるのか、全然分からなかった。"
+        },
+        {
+            name: "うさこ",
+            text: "でも、今はちょっと違う。",
+            speaker: "usako",
+            showImgId: "img-usako-epiphany",
+            posClass: "left-chara"
+        },
+        {
+            name: "ぶきようくん",
+            text: "何が違うの？",
+            showImgId: "img-bukiyokun-hard",
+            posClass: "right-chara"
+        },
+        {
+            name: "うさこ",
+            text: "前は、分からないことがあっても、どう考えたらいいのか分からなかったんだ。",
+            speaker: "usako"
+        },
+        {
+            name: "うさこ",
+            text: "でも今は、すぐに答えが分からなくても、ちょっと考えてみようって思える。",
+            speaker: "usako"
+        },
+        {
+            name: "ぶきようくん",
+            text: "それって、すごい変化じゃない？"
+        },
+        {
+            name: "うさこ",
+            text: "うん。知っていることが増えたのも嬉しいけど……。",
+            speaker: "usako",
+            showImgId: "img-usako-epiphany",
+            posClass: "left-chara"
+        },
+        {
+            name: "うさこ",
+            text: "自分で考えられるようになったことが、もっと嬉しい。",
+            speaker: "usako"
+        },
+        {
+            name: "ぶきようくん",
+            text: "じゃあ、これからもいろんなことが分かるようになるかもね。"
+        },
+        {
+            name: "うさこ",
+            text: "そうだね！",
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
+        },
+        {
+            name: "うさこ",
+            speaker: "usako",
+            text: "宇宙のことも、地球のことも、まだ知らないことがいっぱいある。"
+        },
+        {
+            name: "うさこ",
+            text: "それに、宇宙以外にも、気になることがたくさんあるんだ。",
+            speaker: "usako",
+        },
+        {
+            name: "ぶきようくん",
+            text: "これから、何を知りたい？",
+            speaker: "usako",
+            showImgId: "img-bukiyokun-hard",
+            posClass: "right-chara"
+        },
+        {
+            name: "うさこ",
+            text: "うーん……。それは、これから見つけていきたいな。",
+            speaker: "usako",
+            showImgId: "img-usako-epiphany",
+            posClass: "left-chara"
+        },
+        {
+            name: "うさこ",
+            text: "知らないことがあるって、ちょっと楽しみだね。",
+            speaker: "usako"
+        },
+        {
+            name: "ぶきようくん",
+            text: "うさこ、眠そうだよ。"
+        },
+        {
+            name: "うさこ",
+            text: "うん……。今日は、いい夢が見られそう。",
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
+        },
+        {
+            name: "うさこ",
+            text: "明日は、何を見つけようかな……。",
+            speaker: "usako"
+        },
+        {
+            name: "うさこ",
+            text: "グガー……。",
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara",
+            completeStepId: "universe-sine"
+        }
+    ]
 
-  end_a: [ { name: "ヒーロー", text: "（end_a）角度の話ルートに来たよ", speaker: "hero", showImgId: "img-hero-happy", posClass: "center-chara" } ],
-  end_b: [ { name: "ヒーロー", text: "（end_b）答え合わせルートに来たよ", speaker: "hero", showImgId: "img-hero-happy", posClass: "center-chara" } ],
-  end_c: [ { name: "ヒーロー", text: "（end_c）どちらか経験した人のルートに来たよ", speaker: "hero", showImgId: "img-hero-happy", posClass: "center-chara" } ]
 };

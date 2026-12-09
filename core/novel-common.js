@@ -22,3 +22,21 @@ document.addEventListener("click", function (e) {
     completeStep(btn.dataset.stepId || btn.dataset.completeId);
     closeCustomModal();
 });
+
+// 指定したIDを全部持っているか(文字列でも配列でも可)
+function hasStepIds(ids) {
+    return [].concat(ids).every(id => MLProgress.has(id));
+}
+
+// 選択肢の条件。false を返した選択肢は表示しない
+//   showIf: 条件 / locked: true なら🔒で表示 / lockedText: 🔒のときの文章
+function applyChoiceCondition(btn, ch) {
+    if (!ch.showIf || checkStoryCondition(ch.showIf)) return true;
+    if (!ch.locked) return false;
+
+    btn.innerHTML = "🔒 " + (ch.lockedText || ch.text);
+    btn.disabled = true;
+    btn.style.opacity = "0.55";
+    btn.style.cursor = "not-allowed";
+    return true;
+}

@@ -341,6 +341,10 @@ function checkStoryCondition(
         return false;
     }
 
+    // has = 保存済みIDを持っているか
+    if (condition.has && !hasStepIds(condition.has)) {
+        return false;
+    }
 
     /*
      * -----------------------------------------
@@ -358,7 +362,8 @@ function checkStoryCondition(
                 ![
                     "any",
                     "all",
-                    "not"
+                    "not",
+                    "has"
                 ].includes(key)
         );
 
@@ -1396,6 +1401,10 @@ function renderScene() {
 
                         renderScene();
                     };
+                    
+                if (!applyChoiceCondition(btn, ch)) {
+                    return;
+                }
 
 
                 choiceContainer.appendChild(

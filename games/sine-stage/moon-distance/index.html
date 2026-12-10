@@ -64,24 +64,20 @@
 }
 </style>
 
-
 <script>
 window.addEventListener('load', function() {
-    (function($) {
-    // レッスンスタートボタンの処理
-    $('#start-lesson-btn').on('click', function() {
-        if (typeof startSelectedStage === "function") {
-            $('#stage-selector').hide();
-            $('#game-stage-area').show();
-            $('#game-message-window').show();
-            $('#game-control-bar').show();
-            startSelectedStage('msg_welcome', false, '', 'moon-distance');
-        } else {
-            alert("ゲームエンジンが読み込まれていません。");
-        }
-    });
-})(jQuery);
 
+    function bindStage(buttonId, route, isLocked, password) {
+        document.getElementById(buttonId).addEventListener('click', function() {
+            if (typeof startSelectedStage !== "function") {
+                alert("ゲームエンジンが読み込まれていません。");
+                return;
+            }
+            startSelectedStage(route, isLocked, password, 'moon-distance');
+        });
+    }
+
+    bindStage('start-lesson-btn', 'msg_welcome',  false, '');
 });
 </script>
 

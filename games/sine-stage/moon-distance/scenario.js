@@ -10,6 +10,7 @@ window.POPUP_MASTER = [
   { id: "moon-distance_the-moon", src: "./imgs/img-the-moon.jpeg"}
 ];
 
+
 if (!window.storyFlow) { window.storyFlow = {}; }
 
 window.storyFlow["moon-distance"] = {
@@ -300,77 +301,32 @@ guess: [
       posClass: "right-chara",
       choices: [
         { text: "雰囲気だけで大丈夫！", nextRoute: "achievement" },
-        { text: "自分で計算してみる！", nextRoute: "wisdom_sine" }
+        { text: "自分で計算してみる！", nextRoute: "wisdom_triangulation" }
 	]
     }
   ],
 
-  wisdom_sine: [
-      {
-      name: "うさこ",
-      text: "この三角形、分かってるのは1辺と2つの角度だよね",
-      speaker: "usako",
-      showImgId: "img-usako-normal",
-      posClass: "right-chara",
-      popupImg: "moon-distance_3"
-    },
-      {
-      name: "うさこ",
-      text: "それだけで残りの辺を出せる公式ってあるの？",
-      speaker: "usako",
-      showImgId: "img-usako-normal",
-      posClass: "right-chara"
-    },    
-    {
-      name: "ぶきようくん",
-      text: "あるよ。それが正弦定理！",
-      speaker: "bukiyou",
-      showImgId: "img-bukiyokun-hard",
-      posClass: "left-chara",
-      choices: [
-        { text: "詳しく知りたい！", nextRoute: "wisdom_sine_2" },
-        { text: "もう知ってる", nextRoute: "achievement" },
-        { text: "やっぱやめとく", nextRoute: "achievement" }
-      ]
-    }
-  ],
-
-
-  wisdom_sine_2: [
-    {
-      name: "",
-      text: "まず「正弦定理」の「正弦（sine）」の意味を確認しておく",
-      speaker: "none",
-      popupLink: "#popup-step-sine-def-detail",
-      popupBtnText: "サイン（sin）の詳細解説"
-    },
-    {
-      name: "うさこ",
-      text: "それで、正弦定理ってなに？",
-      speaker: "usako",
-      showImgId: "img-usako-normal",
-      posClass: "right-chara"
-    },
+  achievement: [
     {
       name: "ヒーロー",
-      text: "こんな公式があるんだよ",
+      text: "大丈夫！昔の人は、ドイツと南アフリカに離れて月の角度を測ったんだ",
       speaker: "hero",
       showImgId: "img-hero-happy",
       posClass: "center-chara",
-      popupLink: "#popup-step-sine-thm-detail",
-      popupBtnText: "正弦定理の詳細解説"
+      popupImg: "moon-distance_4"
     },
     {
-      name: "うさこ",
-      text: "うわーこれで計算できるんだ",
-      speaker: "usako",
-      showImgId: "img-usako-normal",
-      posClass: "right-chara",
-      nextRoute: "achievement"
+      name: "ぶきようくん",
+      text: "このデータは、僕が計算してみるね！",
+      speaker: "bukiyou",
+      showImgId: "img-bukiyokun-hard",
+      posClass: "left-chara",
+      popupImg: "moon-distance_4",
+      nextRoute: "answer"
     }
   ],
 
-  achievement: [
+  wisdom_triangulation: [
     {
       name: "うさこ",
       text: "実際に、測ってみる？？",
@@ -440,6 +396,67 @@ guess: [
       posClass: "right-chara"
     },
     {
+      name: "ヒーロー",
+      text: "お互い見えないから、真上を目印に測って、三角形の角を出したんだ",
+      speaker: "hero",
+      showImgId: "img-hero-happy",
+      posClass: "center-chara"
+    },
+    {
+      name: "うさこ",
+      text: "なるほど！それで、月までの距離はどうやって出すの？",
+      speaker: "usako",
+      showImgId: "img-usako-normal",
+      posClass: "right-chara",
+      choices: [
+        { text: "ぶきようくん、計算して！", nextRoute: "answer" },
+        { text: "計算してみたい！", nextRoute: "wisdom_sine" }
+      ]
+    }
+  ],
+
+  // ③ 解き方を選ぶ
+  wisdom_sine: [
+    {
+      name: "うさこ",
+      text: "この三角形、分かってるのは1辺と2つの角度だよね",
+      speaker: "usako",
+      showImgId: "img-usako-normal",
+      posClass: "right-chara",
+      popupImg: "moon-distance_4"
+    },
+    {
+      name: "うさこ",
+      text: "それだけで残りの辺を出せる公式ってあるの？",
+      speaker: "usako",
+      showImgId: "img-usako-normal",
+      posClass: "right-chara"
+    },
+    {
+      name: "ぶきようくん",
+      text: "あるよ。それが正弦定理！",
+      speaker: "bukiyou",
+      showImgId: "img-bukiyokun-hard",
+      posClass: "left-chara",
+      popupImg: "moon-distance_4"
+     },
+    {
+      name: "うさこ",
+      text: "？？？？",
+      speaker: "usako",
+      showImgId: "img-usako-sad",
+      posClass: "right-chara",
+      choices: [
+        { text: "ぶきようくん、計算して！", nextRoute: "answer" },
+         { text: "正弦定理ってなんか聞いたことある！", nextRoute: "wisdom_sine_2",
+          showIf: { has: ["sines-theorem"] },
+          locked: true, lockedText: "正弦定理、復習しなきゃ。。。" }
+      ]
+    }
+  ],
+
+  answer: [
+    {
       name: "ぶきようくん",
       text: "……出た！",
       speaker: "bukiyou",
@@ -477,6 +494,136 @@ guess: [
     }
   ],
 
+
+  wisdom_sine_2: [
+    {
+      name: "うさこ",
+      text: "それで、正弦定理ってなに？",
+      speaker: "usako",
+      showImgId: "img-usako-normal",
+      posClass: "right-chara"
+    },
+    {
+      name: "ヒーロー",
+      text: "こんな公式があるんだよ",
+      speaker: "hero",
+      showImgId: "img-hero-happy",
+      posClass: "center-chara",
+      popupLink: "https://www.masulesson.com/elements/law-of-sines-proof/",
+      popupBtnText: "正弦定理の詳細解説"
+    },
+    {
+      name: "うさこ",
+      text: "うわーこれで計算できるんだ",
+      speaker: "usako",
+      showImgId: "img-usako-normal",
+      posClass: "right-chara",
+      nextRoute: "achievement2"
+    }
+  ],
+
+  achievement2: [
+    {
+      name: "ぶきようくん",
+      text: "こんなデータだったよね！",
+      speaker: "bukiyou",
+      showImgId: "img-bukiyokun-hard",
+      posClass: "left-chara",
+      popupImg: "moon-distance_4"
+    },
+    {
+      name: "うさこ",
+      text: "うん、計算してみたい！",
+      speaker: "usako",
+      showImgId: "img-usako-normal",
+      posClass: "right-chara",
+      popupImg: "moon-distance_4"
+    },
+    {
+      name: "",
+      text: "計算してみましょう",
+      popupImg: "moon-distance_4"
+    },
+    {
+      name: "うさこ",
+      text: "えーと、",
+      speaker: "usako",
+      showImgId: "img-usako-normal",
+      posClass: "right-chara",
+      popupImg: "moon-distance_4",
+      choices: [
+        { text: "約28万km", nextRoute: "sine_incorrect" },
+        { text: "約36万km", nextRoute: "sine_correct" }
+      ]
+    }
+  ],
+
+sine_correct: [
+    {
+      name: "うさこ",
+      text: "わたし計算出来たよ！！",
+      speaker: "usako",
+      showImgId: "img-usako-normal",
+      posClass: "right-chara",
+      nextRoute: "answer",
+      completeStepId: "moon-distance"
+    }
+],
+
+sine_incorrect: [
+    {
+      name: "うさこ",
+      text: "計算出来たよ！",
+      speaker: "usako",
+      showImgId: "img-usako-normal",
+      posClass: "right-chara"
+    },
+  {
+      name: "ぶきようくん",
+      text: "僕も……出た！僕は36万kmって出たよ！",
+      speaker: "bukiyou",
+      showImgId: "img-bukiyokun-hard",
+      posClass: "left-chara"
+    },
+    {
+      name: "うさこ",
+      text: "ちょっと違う？？！",
+      speaker: "usako",
+      showImgId: "img-usako-sad",
+      posClass: "right-chara"
+    },
+    {
+      name: "ぶきようくん",
+      text: "うさこ、計算ここ間違ってるよ！",
+      speaker: "bukiyou",
+      showImgId: "img-bukiyokun-hard",
+      posClass: "left-chara"
+    },
+    {
+      name: "うさこ",
+      text: "わあ、わたしったら、計算間違えちゃったのね……",
+      speaker: "usako",
+      showImgId: "img-usako-shocked",
+      posClass: "right-chara"
+    },
+    {
+      name: "うさこ",
+      text: "でも、地球から月まで測れた。",
+      speaker: "usako",
+      showImgId: "img-usako-normal",
+      posClass: "right-chara"
+    },
+    {
+      name: "ぶきようくん",
+      text: "行ってないのにね。",
+      speaker: "bukiyou",
+      showImgId: "img-bukiyokun-hard",
+      posClass: "left-chara",
+      nextRoute: "ending"
+    }
+  ],
+
+
   ending: [
     {
       name: "ヒーロー",
@@ -513,8 +660,8 @@ guess: [
       speaker: "usako",
       showImgId: "img-usako-epiphany",
       posClass: "right-chara",
-      completeStepId: "moon-distance",
-    customAction: "returnToMenuScreen"
+      customAction: "returnToMenuScreen",
+      completeStepId: "moon-distance_normal"
     }
   ]
 };

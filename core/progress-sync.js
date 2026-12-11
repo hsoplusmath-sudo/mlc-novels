@@ -6,6 +6,13 @@
   var GAME_ORIGIN = new URL(document.currentScript.src).origin;
   var embedded = window.parent !== window;
 
+  // ロック中の見た目と操作無効
+  var style = document.createElement("style");
+  style.textContent =
+    ".ml-locked{filter:grayscale(1);opacity:.45;user-select:none;-webkit-user-select:none}" +
+    ".ml-locked,.ml-locked *{pointer-events:none!important}";
+  (document.head || document.documentElement).appendChild(style);
+
   function has(id) {
     try { return localStorage.getItem(id) === "completed"; }
     catch (e) { return false; }
@@ -35,20 +42,30 @@
     catch (e) {}
   }
 
-  // IDに応じて表示・非表示を切り替える
+  // IDに応じて表示・非表示・ロックを切り替える
   function apply() {
     document.querySelectorAll(
-      '[data-ml-show],[data-ml-hide],[class*="ml-show-"],[class*="ml-hide-"]'
+      '[data-ml-show],[data-ml-hide],[data-ml-lock],[class*="ml-show-"],[class*="ml-hide-"],[class*="ml-lock-"]'
     ).forEach(function (el) {
       var show = el.dataset.mlShow;
       var hide = el.dataset.mlHide;
+      var lock = el.dataset.mlLock;
       el.classList.forEach(function (c) {
         if (c.indexOf("ml-show-") === 0) show = c.slice(8);
         if (c.indexOf("ml-hide-") === 0) hide = c.slice(8);
+        if (c.indexOf("ml-lock-") === 0) lock = c.slice(8);
       });
       var visible = (!show || has(show)) && !(hide && has(hide));
-      el.style.display = visible ? "" : "none";
-      el.classList.toggle("ml-on", visible);
+      var locked = !!lock && !has(lock);
+
+      // 表示指定がある要素だけ display を変更する
+      if (show || hide) el.style.display = visible ? "" : "none";
+
+      // ロック: グレー表示にして、クリック・キー操作を無効化
+      el.classList.toggle("ml-locked", locked);
+      if (lock) el.toggleAttribute("inert", locked);
+
+      el.classList.toggle("ml-on", visible && !locked);
     });
   }
 

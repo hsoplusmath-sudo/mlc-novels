@@ -449,7 +449,7 @@ guess: [
       choices: [
         { text: "ぶきようくん、計算して！", nextRoute: "answer" },
          { text: "正弦定理ってなんか聞いたことある！", nextRoute: "wisdom_sine_2",
-          showIf: { has: ["sines-theorem"] },
+          showIf: { has: ["circle-sine_sine-law"] },
           locked: true, lockedText: "正弦定理、復習しなきゃ。。。" }
       ]
     }

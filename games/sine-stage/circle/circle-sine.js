@@ -353,6 +353,7 @@ sin_30:[
       text: "わぁあ！",
       speaker: "usako",
       showImgId: "img-usako-epiphany",
+      completeStepId: "circle-sine_normal",
       posClass: "right-chara"
     }
   ],

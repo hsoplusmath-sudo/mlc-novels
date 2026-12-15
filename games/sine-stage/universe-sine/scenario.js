@@ -1,21 +1,17 @@
-
 if (!window.storyFlow) {
     window.storyFlow = {};
 }
 
+/* 通常ステージ */
 window.storyFlow["universe-sine"] = {
-
-    /* =========================================
-       INTRO：共通の導入
-       ========================================= */
     msg_welcome: [
         {
             name: "うさこ",
             text: "ふぁ〜。もう寝よ。",
             speaker: "usako",
-            bg: "night-sky",
             showImgId: "img-usako-normal",
             posClass: "left-chara",
+            bg: "night-sky",
             bgm: "shizukana-tikurin"
         },
         {
@@ -53,56 +49,36 @@ window.storyFlow["universe-sine"] = {
             speaker: "usako",
             showImgId: "img-usako-epiphany",
             posClass: "left-chara",
-
-            // 4つのLessonをすべて修了していればTrue Endへ
-            branch: [
-                {
-                    if: {
-                        has: [
-                            "moon-distance",
-                            "sine-def",
-                            "earth-size",
-                            "pyramid-tangent"
-                        ]
-                    },
-                    nextRoute: "true_opening"
-                }
-            ],
-            elseRoute: "first_opening"
+            nextRoute: "first_opening"
         }
     ],
-
-
-    /* =========================================
-       FIRST PLAY：最初の夜
-       ========================================= */
     first_opening: [
         {
             name: "うさこ",
             text: "月って、あんなに遠くにあるのに……。",
             speaker: "usako",
-            bg: "night-sky",
             showImgId: "img-usako-normal",
-            posClass: "left-chara"
+            posClass: "left-chara",
+            bg: "night-sky"
         },
         {
             name: "うさこ",
-            speaker: "usako",
             text: "どうして距離が分かるんだろう。",
+            speaker: "usako",
             showImgId: "img-usako-normal",
             posClass: "left-chara"
         },
         {
             name: "うさこ",
-            speaker: "usako",
             text: "地球の大きさも分かるって、どういうこと？",
+            speaker: "usako",
             showImgId: "img-usako-sad",
             posClass: "left-chara"
         },
         {
             name: "ぶきようくん",
-            speaker: "bukiyokun",
             text: "……まだ起きてたの？",
+            speaker: "bukiyokun",
             showImgId: "img-bukiyokun-hard",
             posClass: "right-chara"
         },
@@ -115,98 +91,57 @@ window.storyFlow["universe-sine"] = {
         },
         {
             name: "ぶきようくん",
-            text: "知らないなあ。"
-        },
-        {
-            name: "うさこ",
-            speaker: "usako",
-            text: "だよね……。"
-        },
-        {
-            name: "ぶきようくん",
+            text: "知らないなあ。",
             speaker: "bukiyokun",
+            showImgId: "img-bukiyokun-hard",
+            posClass: "right-chara"
+        },
+        {
+            name: "ぶきようくん",
             text: "でも、そんなこと知ってどうするの？",
+            speaker: "bukiyokun",
             showImgId: "img-bukiyokun-hard",
-            posClass: "right-chara"
-        },
+            posClass: "right-chara",
+            choices: [
+                {
+                    text: "でも、気になる！",
+                    nextRoute: "first_normal"
+                },
+                {
+                    text: "……そうだよね。",
+                    nextRoute: "first_bad"
+                }
+            ]
+        }
+    ],
+    first_normal: [
         {
             name: "うさこ",
-            text: "え……。うーん。別に、何かに使うわけじゃないけど。",
-            speaker: "usako",
-            showImgId: "img-usako-sad",
-            posClass: "left-chara"
-        },
-        {
-            name: "うさこ",
-            text: "でも、気にならない？",
+            text: "別に、何かに使うわけじゃないけど……。でも、気にならない？",
             speaker: "usako",
             showImgId: "img-usako-epiphany",
             posClass: "left-chara"
         },
         {
             name: "ぶきようくん",
-            text: "まあ、ちょっと気になるかも。"
-        },
-        {
-            name: "うさこ",
-            text: "でしょ！！",
-            speaker: "usako",
-            showImgId: "img-usako-normal",
-            posClass: "left-chara"
-        },
-        {
-            name: "うさこ",
-            text: "私、数学ってちょっと苦手なんだけどな。",
-            speaker: "usako",
-            showImgId: "img-usako-sad",
-            posClass: "left-chara"
-        },
-        {
-            name: "うさこ",
-            text: "でも、こういうことが分かるようになったら、面白そう。",
-            speaker: "usako",
-            showImgId: "img-usako-epiphany",
-            posClass: "left-chara"
-        },
-        {
-            name: "ぶきようくん",
-            text: "学校の数学と関係あるのかな？",
+            text: "まあ、ちょっと気になるかも。",
+            speaker: "bukiyokun",
             showImgId: "img-bukiyokun-hard",
             posClass: "right-chara"
         },
         {
             name: "うさこ",
-            text: "どうなんだろう。",
-            speaker: "usako"
-        },
-        {
-            name: "うさこ",
-            text: "もし、自分で調べられるようになったら……。",
-            speaker: "usako",
-            showImgId: "img-usako-epiphany",
-            posClass: "left-chara"
-        },
-        {
-            name: "うさこ",
-            text: "月を見るのも、今までと違って見えるのかな。",
-            speaker: "usako"
-        },
-        {
-            name: "ぶきようくん",
-            text: "うさこ、なんだか楽しそうだね。",
-            showImgId: "img-bukiyokun-hard",
-            posClass: "right-chara"
-        },
-        {
-            name: "うさこ",
-            text: "うん！ ちょっと、自分でもやってみたい！",
+            text: "でしょ！！ 数学はちょっと苦手だけど、自分で調べられたら面白そう。",
             speaker: "usako",
             showImgId: "img-usako-normal",
             posClass: "left-chara"
         },
         {
             name: "ぶきようくん",
-            text: "でも、難しかったらどうする？"
+            text: "難しかったらどうする？",
+            speaker: "bukiyokun",
+            showImgId: "img-bukiyokun-hard",
+            posClass: "right-chara"
         },
         {
             name: "うさこ",
@@ -217,7 +152,10 @@ window.storyFlow["universe-sine"] = {
         },
         {
             name: "ぶきようくん",
-            text: "それなら、ぼくもやってみようかな。"
+            text: "それなら、ぼくもやってみようかな。",
+            speaker: "bukiyokun",
+            showImgId: "img-bukiyokun-hard",
+            posClass: "right-chara"
         },
         {
             name: "うさこ",
@@ -235,61 +173,155 @@ window.storyFlow["universe-sine"] = {
         },
         {
             name: "うさこ",
+            text: "もうこんな時間！？",
             speaker: "usako",
-            text: "もうこんな時間！？"
+            showImgId: "img-usako-shocked",
+            posClass: "left-chara"
         },
         {
             name: "ぶきようくん",
             text: "結局、眠れなかったね。",
+            speaker: "bukiyokun",
             showImgId: "img-bukiyokun-hard",
             posClass: "right-chara"
         },
         {
             name: "うさこ",
-            speaker: "usako",
             text: "うん。でも、明日が楽しみ！",
+            speaker: "usako",
             showImgId: "img-usako-normal",
             posClass: "left-chara",
             completeStepId: "universe-sine_goal"
         },
         {
+            name: "",
+            text: "……。",
+            speaker: "",
+            showImgId: "",
+            posClass: ""
+        },
+        {
+            name: "ミネルフ",
+            text: "分からなくなったら、月を見ればいい。",
+            speaker: "mineruf",
+            showImgId: "img-mineruf-normal",
+            posClass: "right-chara"
+        }
+    ],
+    first_bad: [
+        {
             name: "うさこ",
-            text: "月までの距離かあ……。どうやって測るんだろう。",
+            text: "……そうだよね。あと1本だけ、ショート見て寝よ。",
             speaker: "usako",
-            showImgId: "img-usako-epiphany",
-            posClass: "left-chara"
+            showImgId: "img-usako-sad",
+            posClass: "left-chara",
+            bg: "night-sky"
         },
         {
             name: "うさこ",
-            text: "……おやすみなさい。",
+            text: "あはは！ この猫、かわいい〜！",
             speaker: "usako",
             showImgId: "img-usako-normal",
             posClass: "left-chara"
+        },
+        {
+            name: "ぶきようくん",
+            text: "1本だけじゃなかったの？",
+            speaker: "bukiyokun",
+            showImgId: "img-bukiyokun-hard",
+            posClass: "right-chara"
+        },
+        {
+            name: "うさこ",
+            text: "あと1本！ 次で本当に最後！",
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
+        },
+        {
+            name: "ぶきようくん",
+            text: "……ぼく、先に寝るね。",
+            speaker: "bukiyokun",
+            showImgId: "img-bukiyokun-hard",
+            posClass: "right-chara"
+        },
+        {
+            name: "うさこ",
+            text: "……ん？ もう朝？",
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
+        },
+        {
+            name: "ぶきようくん",
+            text: "うさこ！ もう8時だよ！",
+            speaker: "bukiyokun",
+            showImgId: "img-bukiyokun-hard",
+            posClass: "right-chara"
+        },
+        {
+            name: "うさこ",
+            text: "寝坊したー！！",
+            speaker: "usako",
+            showImgId: "img-usako-shocked",
+            posClass: "left-chara"
+        },
+        {
+            name: "ミネルフ",
+            text: "「あと1本」を、何回言った！",
+            speaker: "mineruf",
+            showImgId: "img-mineruf-angry",
+            posClass: "right-chara"
+        },
+        {
+            name: "うさこ",
+            text: "ひゃっ！？ 狼さん！？",
+            speaker: "usako",
+            showImgId: "img-usako-shocked",
+            posClass: "left-chara"
+        },
+        {
+            name: "ミネルフ",
+            text: "時間も「知りたい」も、流れていくぞ。",
+            speaker: "mineruf",
+            showImgId: "img-mineruf-angry",
+            posClass: "right-chara"
+        },
+        {
+            name: "うさこ",
+            text: "ごめんなさーい！",
+            speaker: "usako",
+            showImgId: "img-usako-sad",
+            posClass: "left-chara",
+            completeStepId: "universe-sine_bad"
         }
-    ],
+    ]
+};
 
-
-    /* =========================================
-       TRUE END：4つのLessonを終えたあとの夜
-       ========================================= */
-    true_opening: [
+/* トゥルーエンド（パスワード用ステージ） */
+window.storyFlow["universe-sine-true"] = {
+    msg_welcome: [
         {
             name: "うさこ",
             text: "……あのときも、こんな夜だったな。",
             speaker: "usako",
-            bg: "night-sky",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara",
+            bg: "night-sky"
+        },
+        {
+            name: "うさこ",
+            text: "スマホで宇宙の動画を見て、月のことが気になって……。",
+            speaker: "usako",
             showImgId: "img-usako-normal",
             posClass: "left-chara"
         },
         {
             name: "うさこ",
+            text: "あのときは、どうして月までの距離が分かるのか、全然分からなかった。",
             speaker: "usako",
-            text: "スマホで宇宙の動画を見て、月のことが気になって……。"
-        },
-        {
-            name: "うさこ",
-            speaker: "usako",
-            text: "あのときは、どうして月までの距離が分かるのか、全然分からなかった。"
+            showImgId: "img-usako-sad",
+            posClass: "left-chara"
         },
         {
             name: "うさこ",
@@ -301,38 +333,51 @@ window.storyFlow["universe-sine"] = {
         {
             name: "ぶきようくん",
             text: "何が違うの？",
+            speaker: "bukiyokun",
             showImgId: "img-bukiyokun-hard",
             posClass: "right-chara"
         },
         {
             name: "うさこ",
             text: "前は、分からないことがあっても、どう考えたらいいのか分からなかったんだ。",
-            speaker: "usako"
+            speaker: "usako",
+            showImgId: "img-usako-sad",
+            posClass: "left-chara"
         },
         {
             name: "うさこ",
             text: "でも今は、すぐに答えが分からなくても、ちょっと考えてみようって思える。",
-            speaker: "usako"
-        },
-        {
-            name: "ぶきようくん",
-            text: "それって、すごい変化じゃない？"
-        },
-        {
-            name: "うさこ",
-            text: "うん。知っていることが増えたのも嬉しいけど……。",
             speaker: "usako",
             showImgId: "img-usako-epiphany",
             posClass: "left-chara"
         },
         {
+            name: "ぶきようくん",
+            text: "それって、すごい変化じゃない？",
+            speaker: "bukiyokun",
+            showImgId: "img-bukiyokun-hard",
+            posClass: "right-chara"
+        },
+        {
+            name: "うさこ",
+            text: "うん。知っていることが増えたのも嬉しいけど……。",
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
+        },
+        {
             name: "うさこ",
             text: "自分で考えられるようになったことが、もっと嬉しい。",
-            speaker: "usako"
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
         },
         {
             name: "ぶきようくん",
-            text: "じゃあ、これからもいろんなことが分かるようになるかもね。"
+            text: "じゃあ、これからもいろんなことが分かるようになるかもね。",
+            speaker: "bukiyokun",
+            showImgId: "img-bukiyokun-hard",
+            posClass: "right-chara"
         },
         {
             name: "うさこ",
@@ -342,19 +387,226 @@ window.storyFlow["universe-sine"] = {
             posClass: "left-chara"
         },
         {
+            name: "ミネルフ",
+            text: "いい顔になったな。だが、答えを覚えただけなら認めん。",
+            speaker: "mineruf",
+            showImgId: "img-mineruf-angry",
+            posClass: "right-chara"
+        },
+        {
             name: "うさこ",
+            text: "その声は……あのときの！",
             speaker: "usako",
-            text: "宇宙のことも、地球のことも、まだ知らないことがいっぱいある。"
+            showImgId: "img-usako-shocked",
+            posClass: "left-chara"
+        },
+        {
+            name: "ミネルフ",
+            text: "わしはミネルフ。お前の頑張りを試させてもらう。",
+            speaker: "mineruf",
+            showImgId: "img-mineruf-normal",
+            posClass: "right-chara"
+        },
+        {
+            name: "ミネルフ",
+            text: "第1問。サインとは何だ。",
+            speaker: "mineruf",
+            showImgId: "img-mineruf-angry",
+            posClass: "right-chara"
+        },
+        {
+            name: "うさこ",
+            text: "直角三角形の「向かいの辺÷斜辺」。角度が決まれば、大きさが違っても同じ値！",
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
+        },
+        {
+            name: "ミネルフ",
+            text: "第2問。手の届かぬ月までの距離は、どう測る。",
+            speaker: "mineruf",
+            showImgId: "img-mineruf-angry",
+            posClass: "right-chara"
+        },
+        {
+            name: "うさこ",
+            text: "離れた2か所から月を見ると、向きが少しずれる。",
+            speaker: "usako",
+            showImgId: "img-usako-epiphany",
+            posClass: "left-chara"
+        },
+        {
+            name: "うさこ",
+            text: "そのずれの角度と2か所の距離で三角形を作れば、計算できる！",
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
+        },
+        {
+            name: "ミネルフ",
+            text: "第3問。地球の大きさはどうだ。",
+            speaker: "mineruf",
+            showImgId: "img-mineruf-angry",
+            posClass: "right-chara"
+        },
+        {
+            name: "うさこ",
+            text: "えっと……影の長さを2倍して……あれ？",
+            speaker: "usako",
+            showImgId: "img-usako-sad",
+            posClass: "left-chara"
+        },
+        {
+            name: "ミネルフ",
+            text: "どうした。そこで終わりか。",
+            speaker: "mineruf",
+            showImgId: "img-mineruf-angry",
+            posClass: "right-chara"
+        },
+        {
+            name: "うさこ",
+            text: "……ううん。ちょっと考えてみる。",
+            speaker: "usako",
+            showImgId: "img-usako-epiphany",
+            posClass: "left-chara"
+        },
+        {
+            name: "うさこ",
+            text: "大事なのは、影の角度の違いだ。",
+            speaker: "usako",
+            showImgId: "img-usako-epiphany",
+            posClass: "left-chara"
+        },
+        {
+            name: "うさこ",
+            text: "角度の差が7.2度なら、1周の50分の1。2か所が南北に800km離れていれば、1周は約4万km！",
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
+        },
+        {
+            name: "ぶきようくん",
+            text: "すごい！ 自分で直せた！",
+            speaker: "bukiyokun",
+            showImgId: "img-bukiyokun-hard",
+            posClass: "right-chara"
+        },
+        {
+            name: "ミネルフ",
+            text: "第4問。ピラミッドの高さは。",
+            speaker: "mineruf",
+            showImgId: "img-mineruf-angry",
+            posClass: "right-chara"
+        },
+        {
+            name: "うさこ",
+            text: "中心の真下までの距離に、見上げる角度のタンジェントをかける！",
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
+        },
+        {
+            name: "ミネルフ",
+            text: "……見事だ。自分の言葉になっている。",
+            speaker: "mineruf",
+            showImgId: "img-mineruf-normal",
+            posClass: "right-chara"
+        },
+        {
+            name: "ミネルフ",
+            text: "だが、本番はここからだ。あの木の高さを測ってみろ。答えはどこにも書いていないぞ。",
+            speaker: "mineruf",
+            showImgId: "img-mineruf-normal",
+            posClass: "right-chara"
+        },
+        {
+            name: "うさこ",
+            text: "どこにも……。よし、やってみる！",
+            speaker: "usako",
+            showImgId: "img-usako-epiphany",
+            posClass: "left-chara"
+        },
+        {
+            name: "うさこ",
+            text: "木の根元から10m。てっぺんを見上げる角度は35度。",
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
+        },
+        {
+            name: "うさこ",
+            text: "10×タンジェント35度で、約7m。",
+            speaker: "usako",
+            showImgId: "img-usako-epiphany",
+            posClass: "left-chara"
+        },
+        {
+            name: "ぶきようくん",
+            text: "それが木の高さ？",
+            speaker: "bukiyokun",
+            showImgId: "img-bukiyokun-hard",
+            posClass: "right-chara"
+        },
+        {
+            name: "うさこ",
+            text: "ううん、目の高さの1.3mを足して、約8.3m！",
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
+        },
+        {
+            name: "ミネルフ",
+            text: "うむ。お前が自分で出した答えだ。",
+            speaker: "mineruf",
+            showImgId: "img-mineruf-normal",
+            posClass: "right-chara"
+        },
+        {
+            name: "うさこ",
+            text: "私、ちゃんとできるようになってたんだ……！",
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
+        },
+        {
+            name: "ミネルフ",
+            text: "わしが教えることは少なそうだな。分からなくなったら――",
+            speaker: "mineruf",
+            showImgId: "img-mineruf-normal",
+            posClass: "right-chara"
+        },
+        {
+            name: "うさこ",
+            text: "月を見ればいい、でしょ？",
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
+        },
+        {
+            name: "ミネルフ",
+            text: "ふっ。その通りだ。",
+            speaker: "mineruf",
+            showImgId: "img-mineruf-normal",
+            posClass: "right-chara"
+        },
+        {
+            name: "うさこ",
+            text: "宇宙のことも、地球のことも、まだ知らないことがいっぱいある。",
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
         },
         {
             name: "うさこ",
             text: "それに、宇宙以外にも、気になることがたくさんあるんだ。",
             speaker: "usako",
+            showImgId: "img-usako-epiphany",
+            posClass: "left-chara"
         },
         {
             name: "ぶきようくん",
             text: "これから、何を知りたい？",
-            speaker: "usako",
+            speaker: "bukiyokun",
             showImgId: "img-bukiyokun-hard",
             posClass: "right-chara"
         },
@@ -368,11 +620,16 @@ window.storyFlow["universe-sine"] = {
         {
             name: "うさこ",
             text: "知らないことがあるって、ちょっと楽しみだね。",
-            speaker: "usako"
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
         },
         {
             name: "ぶきようくん",
-            text: "うさこ、眠そうだよ。"
+            text: "うさこ、眠そうだよ。",
+            speaker: "bukiyokun",
+            showImgId: "img-bukiyokun-hard",
+            posClass: "right-chara"
         },
         {
             name: "うさこ",
@@ -384,7 +641,9 @@ window.storyFlow["universe-sine"] = {
         {
             name: "うさこ",
             text: "明日は、何を見つけようかな……。",
-            speaker: "usako"
+            speaker: "usako",
+            showImgId: "img-usako-normal",
+            posClass: "left-chara"
         },
         {
             name: "うさこ",
@@ -395,5 +654,4 @@ window.storyFlow["universe-sine"] = {
             completeStepId: "universe-sine"
         }
     ]
-
 };

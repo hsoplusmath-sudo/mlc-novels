@@ -24,6 +24,9 @@
         <button id="start-lesson-btn" class="menu-btn active-stage">
           <span class="moving-arrow">✓</span> さあ、やってみよう！
         </button>
+        <button id="secret-lesson-btn" class="menu-btn">
+          <span class="moving-arrow">🔒</span> ひみつの夜
+        </button>
       </div>
     </div>
 
@@ -72,17 +75,18 @@
 <script>
 window.addEventListener('load', function() {
 
-    function bindStage(buttonId, route, isLocked, password) {
+    function bindStage(buttonId, route, isLocked, password, storyKey) {
         document.getElementById(buttonId).addEventListener('click', function() {
             if (typeof startSelectedStage !== "function") {
                 alert("ゲームエンジンが読み込まれていません。");
                 return;
             }
-            startSelectedStage(route, isLocked, password, 'universe-sine');
+            startSelectedStage(route, isLocked, password, storyKey);
         });
     }
 
-    bindStage('start-lesson-btn', 'msg_welcome',  false, '');
+    bindStage('start-lesson-btn', 'msg_welcome', false, '', 'universe-sine');
+    bindStage('secret-lesson-btn', 'msg_welcome', true,  'mineruf', 'universe-sine-true');
 });
 </script>
 

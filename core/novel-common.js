@@ -40,3 +40,21 @@ function applyChoiceCondition(btn, ch) {
     btn.style.cursor = "not-allowed";
     return true;
 }
+
+
+// トップ画面のキャラ：data-chara-id のidで CHARACTER_MASTER から引いて表示
+document.addEventListener("novel-engine-ready", function () {
+    const img = document.getElementById("top-chara-img");
+    if (!img) return;
+
+    const id = img.dataset.charaId;
+    const chara = (window.CHARACTER_MASTER || []).find(c => c.id === id);
+    if (!chara) {
+        console.warn(`⚠️ トップ用キャラID "${id}" が CHARACTER_MASTER に見つかりません。`);
+        return;
+    }
+
+    img.src = chara.src;
+    img.alt = chara.alt || "";
+    img.style.display = "block";
+});

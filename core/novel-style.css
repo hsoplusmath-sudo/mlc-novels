@@ -677,3 +677,63 @@
     transform: scale(1.03);
     box-shadow: 0 8px 20px rgba(255, 111, 0, 0.6) !important;
 }
+
+
+/* ===== トップ画面：キャラ付きレイアウト（.with-chara を付けたゲームだけ） ===== */
+.novel-content-wrapper.with-chara {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 50px 0 0 70px;          /* 上はヘッダー分 */
+}
+
+.with-chara .top-left {
+    position: relative;
+    z-index: 2;                      /* キャラより前 */
+    width: 640px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.with-chara .novel-top-title {
+    text-align: left;
+    font-size: 56px !important;
+    margin: 0 0 18px 0 !important;
+}
+
+.with-chara .novel-top-subtitle {
+    margin: 0 0 40px 0 !important;
+}
+
+.with-chara .stage-menu-list {
+    width: 100%;
+    max-width: none;
+    gap: 20px;
+}
+
+.with-chara .stage-menu-list .menu-btn {
+    min-width: 0;
+    width: 100%;
+    font-size: 28px !important;
+    padding: 20px 30px !important;
+    justify-content: flex-start;
+    animation: none;
+}
+
+/* 光るのは1つ目だけ（ホバー中は止める） */
+.with-chara .stage-menu-list .menu-btn:first-child:not(:hover) {
+    animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+/* キャラ：画面右下に立たせる */
+.top-chara {
+    position: absolute;
+    right: 40px;
+    bottom: -12px;                   /* 浮いたとき足元が見えないように少し下げる */
+    height: 640px;
+    width: auto;
+    z-index: 1;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.25));
+    animation: floatAnimation 3.5s ease-in-out infinite;
+}

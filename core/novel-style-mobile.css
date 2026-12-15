@@ -665,3 +665,71 @@
 .control-bar {
     z-index: 100 !important;
 }
+
+/* ===== トップ画面：キャラ付きレイアウト（.with-chara を付けたゲームだけ） ===== */
+
+/* スマホ版の floatAnimation は translate(-50%) 入りで中央寄せ専用。
+   キャラに使うと左にずれるので、キャラ専用の動きを用意する */
+@keyframes topCharaFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+}
+
+.novel-content-wrapper.with-chara {
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 30px 12px 10px 12px;    /* 親の余白(約29px)＋ヘッダー(55px)を考慮 */
+}
+
+/* 上にタイトル、下にボタンを振り分ける */
+.with-chara .top-left {
+    position: relative;
+    z-index: 2;                      /* キャラより前 */
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.with-chara .novel-top-title {
+    text-align: left !important;
+    font-size: 60px !important;
+    line-height: 1.35 !important;
+    margin: 100px 0 16px 0 !important;
+}
+
+.with-chara .novel-top-subtitle {
+    font-size: 24px !important;
+    margin: 0 !important;
+}
+
+/* ボタンは下に寄せる（親指が届く位置） */
+.with-chara .stage-menu-list {
+    width: 100%;
+    margin-top: auto;
+    gap: 18px;
+}
+
+.with-chara .stage-menu-list .menu-btn {
+    font-size: 30px !important;
+    padding: 22px 30px !important;
+    animation: none;
+}
+
+/* 光るのは1つ目だけ（ホバー中は止める） */
+.with-chara .stage-menu-list .menu-btn:first-child:not(:hover) {
+    animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+/* キャラ：右にはみ出し、下も少し画面外へ（腰から上を見せる） */
+.top-chara {
+    position: absolute;
+    right: -30px;
+    bottom: -70px;
+    height: 700px;
+    width: auto;
+    z-index: 1;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.25));
+    animation: topCharaFloat 3.5s ease-in-out infinite;
+}

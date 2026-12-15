@@ -15,15 +15,20 @@
 <div id="novel-header-bar" class="story-header-bar">Masu Lesson Class</div>
 
 <div id="stage-selector" class="selector-screen" style="background-image: url('../../../assets/bg/bg_the-ocean.webp');">
-    <div class="novel-content-wrapper">
-        <div class="novel-top-title">うさことカズザメ</div>
-        <p class="novel-top-subtitle">かずを数えて海を渡る</p>
-        <div class="stage-menu-list">
-          <button id="start-lesson-btn" class="menu-btn active-stage"> 
-            <span class="moving-arrow">➔</span> レッスンスタート
-          </button>
+  <div class="novel-content-wrapper with-chara">
+
+    <div class="top-left">
+      <div class="novel-top-title">うさことカズザメ</div>
+      <p class="novel-top-subtitle">かずを数えて海を渡る</p>
+      <div class="stage-menu-list">
+        <button id="start-lesson-btn" class="menu-btn active-stage">
+          <span class="moving-arrow">✓</span> さあ、やってみよう！
+        </button>
+      </div>
     </div>
-    </div>
+
+    <img id="top-chara-img" class="top-chara" data-chara-id="img-kazuzame-normal" src="" alt="" style="display:none;">
+  </div>
 </div>
 
 <div id="game-stage-area" class="stage-area" style="display: none;">
@@ -64,24 +69,20 @@
 }
 </style>
 
-
 <script>
 window.addEventListener('load', function() {
-    (function($) {
-    // レッスンスタートボタンの処理
-    $('#start-lesson-btn').on('click', function() {
-        if (typeof startSelectedStage === "function") {
-            $('#stage-selector').hide();
-            $('#game-stage-area').show();
-            $('#game-message-window').show();
-            $('#game-control-bar').show();
-            startSelectedStage('opening', false, '', 'inaba_rabbit');
-        } else {
-            alert("ゲームエンジンが読み込まれていません。");
-        }
-    });
-})(jQuery);
 
+    function bindStage(buttonId, route, isLocked, password) {
+        document.getElementById(buttonId).addEventListener('click', function() {
+            if (typeof startSelectedStage !== "function") {
+                alert("ゲームエンジンが読み込まれていません。");
+                return;
+            }
+            startSelectedStage(route, isLocked, password, 'inaba_rabbit');
+        });
+    }
+
+    bindStage('start-lesson-btn', 'opening',  false, '');
 });
 </script>
 

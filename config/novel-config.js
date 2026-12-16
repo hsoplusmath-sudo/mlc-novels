@@ -26,7 +26,6 @@ window.CHARACTER_MASTER = [
 
     { id: "img-gotyan-normal",   src: "../../assets/chara/gotyan_normal.webp",   alt: "ごっちゃん" },
     { id: "img-zenkun-normal",   src: "../../assets/chara/zenkun_normal.webp",   alt: "ぜんくん" },
-    { id: "img-gotyan-normal",   src: "../../assets/chara/gotyan_normal.webp",   alt: "ごっちゃん" },
     { id: "img-toyatori-normal",   src: "../../assets/chara/toyatori_normal.webp",   alt: "トヤとり" },
     { id: "img-itushika-normal",   src: "../../assets/chara/itushika_normal.webp",   alt: "イツシカ" },
 
@@ -41,21 +40,31 @@ window.CHARACTER_MASTER = [
 //  🎵 BGMのConfig Master
 
 window.BGM_MASTER = [
-    { id: "fraita",  src: "../../assets/bgm/bgm_france_italia.opus" },
-    { id: "kaeru", src: "../../assets/bgm/bgm_kaeru-piano.opus" },
-    { id: "namida", src: "../../assets/bgm/bgm_namidanokessyo.opus"},
-    { id: "garden-party",  src: "../../assets/bgm/bgm_garden-party.mp3" },
-    { id: "escort",  src: "../../assets/bgm/bgm_escort.opus" },
-    { id: "shizukana-tikurin",  src: "../../assets/bgm/bgm_shizukana-tikurin.mp3" },
-    { id: "jinja-icho",  src: "../../assets/bgm/bgm_jinja-icho.mp3" },
+    { id: "fraita",  src: "../../assets/bgm/bgm_france_italia.opus",
+      credit: { text: "フランスって…イタリア？ / Masuo(OpenTracks)" } },
+    { id: "kaeru", src: "../../assets/bgm/bgm_kaeru-piano.opus",
+      credit: { text: "かえるのピアノ / こおろぎ(OpenTracks)", url: "https://opentracks.com/bgm/detail/568" } },
+    { id: "namida", src: "../../assets/bgm/bgm_namidanokessyo.opus",
+      credit: { text: "涙の結晶 / BGMer", url: "https://bgmer.net/music/352/" } },
+    { id: "garden-party",  src: "../../assets/bgm/bgm_garden-party.mp3" },  // ★credit未確認
+    { id: "escort",  src: "../../assets/bgm/bgm_escort.opus" },  // ★credit未確認
+    { id: "shizukana-tikurin",  src: "../../assets/bgm/bgm_shizukana-tikurin.mp3" },  // ★credit未確認
+    { id: "jinja-icho",  src: "../../assets/bgm/bgm_jinja-icho.mp3" },  // ★credit未確認
 
-    { id: "sanpo",  src: "../../assets/bgm/itumonosanpomiti.mp3" },
-    { id: "itukushima",  src: "../../assets/bgm/sizukanarakuen.mp3" },
-    { id: "yukiyama",  src: "../../assets/bgm/yukiyamanoasa.mp3" },
-    { id: "yamaoku",  src: "../../assets/bgm/Flowing_River.mp3" },
-    { id: "hare-sora",  src: "../../assets/bgm/doramatic-city.mp3" },
-    { id: "kuzira-umi",  src: "../../assets/bgm/oounabara-wo-oyogu.mp3" },
-    { id: "egypt",  src: "../../assets/bgm/Mystery_of_Egypt.mp3" }
+    { id: "sanpo",  src: "../../assets/bgm/itumonosanpomiti.mp3",
+      credit: { text: "いつもの散歩道 / Merry bad ending", url: "https://commons.nicovideo.jp/material/nc426166" } },
+    { id: "itukushima",  src: "../../assets/bgm/sizukanarakuen.mp3",
+      credit: { text: "静かな楽園 / Merry bad ending", url: "https://commons.nicovideo.jp/material/nc125584" } },
+    { id: "yukiyama",  src: "../../assets/bgm/yukiyamanoasa.mp3",
+      credit: { text: "雪山の朝 / F3", url: "https://commons.nicovideo.jp/material/nc99637" } },
+    { id: "yamaoku",  src: "../../assets/bgm/Flowing_River.mp3",
+      credit: { text: "Flowing River / 綾河キラリ", url: "https://opentracks.com/bgm/detail/5004/download" } },
+    { id: "hare-sora",  src: "../../assets/bgm/doramatic-city.mp3",
+      credit: { text: "ドラマティック・シティ / 蒲鉾さちこ", url: "https://opentracks.com/bgm/detail/18241/download" } },
+    { id: "kuzira-umi",  src: "../../assets/bgm/oounabara-wo-oyogu.mp3",
+      credit: { text: "大海原を泳ぐ / マニーラ", url: "https://opentracks.com/bgm/detail/19410/download" } },
+    { id: "egypt",  src: "../../assets/bgm/Mystery_of_Egypt.mp3",
+      credit: { text: "Mystery of Egypt / ゆうり(Yuli Audio Craft)", url: "https://commons.nicovideo.jp/material/nc163924" } }
 
 ];
 
@@ -64,45 +73,57 @@ window.BGM_MASTER = [
 //  🏟️ Back ground のConfig Master
 window.BG_MASTER = [
     // 職場
-    { id: "pc-office", src: "../../assets/bg/bg_pc-office.webp" },
-    { id: "cafe-restaurant", src: "../../assets/bg/bg_arbeit.webp"},
-    { id: "designer-room", src: "../../assets/bg/bg_designer-room.webp"},
-    { id: "stocksnap", src: "../../assets/bg/bg_stocksnap-people.webp"},
+    { id: "pc-office", src: "../../assets/bg/bg_pc-office.webp",
+      credit: { text: "siro46 / PIXTA", url: "https://pixta.jp/photo/74613171" } },
+    { id: "cafe-restaurant", src: "../../assets/bg/bg_arbeit.webp"},  // ★credit未確認
+    { id: "designer-room", src: "../../assets/bg/bg_designer-room.webp"},  // ★credit未確認
+    { id: "stocksnap", src: "../../assets/bg/bg_stocksnap-people.webp"},  // ★credit未確認
 
 
     // 自宅
-    { id: "living-room", src: "../../assets/bg/bg_gorogoro.webp" },
-    { id: "kitchen", src: "../../assets/bg/bg_kitchen.webp" },
+    // ★要確認: 入手元が「おそらく Canva」
+    { id: "living-room", src: "../../assets/bg/bg_gorogoro.webp",
+      credit: { text: "Canva で作成した画像" } },
+    { id: "kitchen", src: "../../assets/bg/bg_kitchen.webp" },  // ★credit未確認
 
     // 娯楽
-    { id: "hanabi", src: "../../assets/bg/bg_hanabi.webp" },
-    { id: "omatsuri", src: "../../assets/bg/bg_omatsuri.webp" },
-    { id: "beach", src: "../../assets/bg/bg_romaneau-beach.webp" },
+    { id: "hanabi", src: "../../assets/bg/bg_hanabi.webp" },  // ★credit未確認
+    { id: "omatsuri", src: "../../assets/bg/bg_omatsuri.webp" },  // ★credit未確認
+    { id: "beach", src: "../../assets/bg/bg_romaneau-beach.webp" },  // ★credit未確認
 
     // 学校
-    { id: "classroom", src: "../../assets/bg/bg_classroom.webp" },
-    { id: "class-room", src: "../../assets/bg/bg_class-room.webp" },
+    { id: "classroom", src: "../../assets/bg/bg_classroom.webp",
+      credit: { text: "Canva で作成した画像" } },
+    { id: "class-room", src: "../../assets/bg/bg_class-room.webp",
+      credit: { text: "Canva で作成した画像" } },
 
-    { id: "school-sakura", src: "../../assets/bg/bg_school-sakura.webp" },
-    { id: "school-rouka", src: "../../assets/bg/bg_school-rouka.webp" },
+    { id: "school-sakura", src: "../../assets/bg/bg_school-sakura.webp" },  // ★credit未確認
+    { id: "school-rouka", src: "../../assets/bg/bg_school-rouka.webp",
+      credit: { text: "buritora / stock.adobe.com" } },
 
     // 神社
-    { id: "kinjo-jinja", src: "../../assets/bg/bg_image-jinja.webp" },
-    { id: "ryuchin-jinja", src: "../../assets/bg/ryuchin-jinja.webp" },
-    { id: "sanmine-torii", src: "../../assets/bg/bg_sanmine-torii.webp" },
-    { id: "itukushima-misen", src: "../../assets/bg/bg_itukushima-misen.webp" },
+    { id: "kinjo-jinja", src: "../../assets/bg/bg_image-jinja.webp" },  // ★credit未確認
+    { id: "ryuchin-jinja", src: "../../assets/bg/ryuchin-jinja.webp" },  // ★credit未確認
+    { id: "sanmine-torii", src: "../../assets/bg/bg_sanmine-torii.webp",
+      credit: { text: "Canva で作成した画像" } },
+    { id: "itukushima-misen", src: "../../assets/bg/bg_itukushima-misen.webp",
+      credit: { text: "Canva で作成した画像" } },
 
     // 自然
-    { id: "nohara", src: "../../assets/bg/bg_nohara.webp" },
-    { id: "manabiya", src: "../../assets/bg/bg_manabiya.webp" },
-    { id: "sunny-sky", src: "../../assets/bg/bg_sunny-sky.webp" },
-    { id: "night-sky", src: "../../assets/bg/bg_night-sky.webp" },
+    { id: "nohara", src: "../../assets/bg/bg_nohara.webp" },  // ★credit未確認
+    { id: "manabiya", src: "../../assets/bg/bg_manabiya.webp" },  // ★credit未確認
+    { id: "sunny-sky", src: "../../assets/bg/bg_sunny-sky.webp" },  // ★credit未確認
+    { id: "night-sky", src: "../../assets/bg/bg_night-sky.webp",
+      credit: { text: "AQ-taro Images / stock.adobe.com" } },
 
     // 山中
-    { id: "sangaku-titai", src: "../../assets/bg/bg_sangaku-titai.webp" },
+    { id: "sangaku-titai", src: "../../assets/bg/bg_sangaku-titai.webp",
+      credit: { text: "Canva で作成した画像" } },
 
     // 海外
-    { id: "the-ocean", src: "../../assets/bg/bg_the-ocean.webp" },
-    { id: "egypt-piramid", src: "../../assets/bg/bg_egypt-piramid.webp" }
+    { id: "the-ocean", src: "../../assets/bg/bg_the-ocean.webp",
+      credit: { text: "Wasitt / stock.adobe.com" } },
+    { id: "egypt-piramid", src: "../../assets/bg/bg_egypt-piramid.webp",
+      credit: { text: "Canva で作成した画像" } }
 
 ];

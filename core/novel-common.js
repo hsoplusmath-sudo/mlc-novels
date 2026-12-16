@@ -58,3 +58,109 @@ document.addEventListener("novel-engine-ready", function () {
     img.alt = chara.alt || "";
     img.style.display = "block";
 });
+
+
+/* ===== 追加: クレジットボタン(novel-common.js の末尾に貼り付け) =====
+ * config の各素材に credit を足すと、そのゲームで使う素材だけが並びます。
+ *   credit: { text: "素材名 / 作者名", url: "https://..." }
+ *   credit: false   … 表記が不要な素材(警告を出さない)
+ * config にない素材(CSSの背景など)は、scenario.js に次のように書きます。
+ *   window.ML_EXTRA_CREDITS = [{ text: "...", url: "..." }];
+ */
+(function () {
+    "use strict";
+
+    function esc(s) {
+        return String(s).replace(/[&<>"']/g, c => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[c]));
+    }
+
+    // シナリオ全体から、使っている素材IDを集める
+    function collectIds() {
+        const used = { bg: new Set(), chara: new Set(), bgm: new Set(), popup: new Set() };
+
+        (function walk(node) {
+            if (!node || typeof node !== "object") return;
+            if (node.bg) used.bg.add(node.bg);
+            if (node.bgm && node.bgm !== "fadeout") used.bgm.add(node.bgm);
+            if (node.showImgId) used.chara.add(node.showImgId);
+            if (node.popupImg) used.popup.add(node.popupImg);
+            Object.values(node).forEach(walk);
+        })(window.storyFlow);
+
+        const top = document.getElementById("top-chara-img");
+        if (top && top.dataset.charaId) used.chara.add(top.dataset.charaId);
+        return used;
+    }
+
+    function buildHtml() {
+        const used = collectIds();
+        const groups = [
+            ["背景", window.BG_MASTER, used.bg],
+            ["キャラクター", window.CHARACTER_MASTER, used.chara],
+            ["BGM", window.BGM_MASTER, used.bgm],
+            ["画像", window.POPUP_MASTER, used.popup]
+        ];
+        const missing = [];
+
+        function section(title, credits) {
+            const seen = new Set();
+            const rows = credits.map(c => {
+                const link = /^https?:\/\//.test(c.url || "");
+                return link
+                    ? `<li><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.text)}</a></li>`
+                    : `<li>${esc(c.text)}</li>`;
+            }).filter(row => !seen.has(row) && seen.add(row));
+            return rows.length ? `<h3>${esc(title)}</h3><ul>${rows.join("")}</ul>` : "";
+        }
+
+        let html = groups.map(([title, master, ids]) => {
+            const credits = [];
+            ids.forEach(id => {
+                const item = (master || []).find(m => m.id === id);
+                if (item && item.credit) credits.push(item.credit);
+                else if (!item || item.credit !== false) missing.push(id);
+            });
+            return section(title, credits);
+        }).join("");
+
+        html += section("その他", window.ML_EXTRA_CREDITS || []);
+
+        if (missing.length) {
+            console.warn("⚠️ credit が未設定の素材:", missing);
+        }
+        const terms =
+            "<h3>ご利用にあたって</h3>" +
+            "<p>このゲームの音楽・画像などの素材を抽出し、ゲーム以外の用途で使うこと、" +
+            "複製・再配布することを禁止します。ゲームを利用する方は、この内容を守ってください。</p>";
+        return terms + (html || "<p>クレジットは準備中です。</p>");
+    }
+
+    document.addEventListener("novel-engine-ready", function () {
+        const selector = document.getElementById("stage-selector");
+        if (!selector || selector.querySelector(".top-credit-btn")) return;
+
+        const style = document.createElement("style");
+        style.textContent =
+            ".top-credit-btn{position:absolute;right:16px;bottom:16px;z-index:5;" +
+            "border:1px solid rgba(255,255,255,.7);border-radius:6px;padding:6px 14px;" +
+            "background:rgba(0,0,0,.55);color:#fff;font-size:16px;cursor:pointer}" +
+            "@media (orientation: portrait){.top-credit-btn{top:70px;bottom:auto;font-size:20px;padding:6px 14px}}";
+        document.head.appendChild(style);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "top-credit-btn";
+        btn.textContent = "規約・クレジット";
+        btn.addEventListener("click", function () {
+            window.ML_POPUPS = window.ML_POPUPS || {};
+            window.ML_POPUPS.credits = {
+                title: "規約・クレジット",
+                blocks: [{ type: "html", html: buildHtml() }]
+            };
+            window.openCustomModal("credits");
+        });
+        selector.appendChild(btn);
+    });
+})();

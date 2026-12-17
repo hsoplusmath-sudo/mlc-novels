@@ -80,7 +80,8 @@
         await loadScript(new URL("popup-data/jinsei.js", siteRoot).href);
         //  await loadScript(new URL("popup-data/others.js", siteRoot).href);
 
-        // 絵馬もポップアップで使えるようにする
+        // 絵馬の一覧を読み込み、ポップアップでも使えるようにする
+        await loadScript(new URL("config/ema-config.js", siteRoot).href);
         window.POPUP_MASTER = (window.POPUP_MASTER || []).concat(window.EMA_MASTER || []);
 
         // assets/ へのパスを、ルート基準に補正する

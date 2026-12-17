@@ -336,11 +336,11 @@ window.storyFlow["universe-sine-true"] = {
         { name: "ミネルフ", text: "そうだ。待つことも、測ることになる。", speaker: "mineruf", showImgId: "img-mineruf-normal", posClass: "right-chara" },
 
         { name: "ミネルフ", text: "「月とサイン」のコース、修了だ！ このミネルフが認める。", speaker: "mineruf", showImgId: "img-mineruf-normal", posClass: "right-chara" },
-        { name: "うさこ", text: "私、ちゃんとできるようになってたんだ……！", speaker: "usako", showImgId: "img-usako-epiphany", posClass: "left-chara" },
-        { name: "ミネルフ", text: "地球の大きさは、また今度だ。分からなくなったら――", speaker: "mineruf", showImgId: "img-mineruf-normal", posClass: "right-chara" },
-        { name: "うさこ", text: "月を見ればいい、でしょ？", speaker: "usako", showImgId: "img-usako-normal", posClass: "left-chara" },
+        { name: "うさこ", text: "私、ちゃんとできるようになってたんだ……！", speaker: "usako", showImgId: "img-usako-epiphany", posClass: "left-chara", completeStepId: "universe-sine" },
+        { name: "ミネルフ", text: "では、このコースの「合格絵馬」を授ける。", speaker: "mineruf", showImgId: "img-mineruf-normal", posClass: "right-chara", popupImg: "ema_universe-sine" },
+        { name: "うさこ", text: "わぁぁぁ。うれしい!!!!", speaker: "usako", showImgId: "img-usako-shocked", posClass: "left-chara" },
         { name: "ミネルフ", text: "ふっ。今夜はもう寝ろ。", speaker: "mineruf", showImgId: "img-mineruf-angry", posClass: "right-chara" },
-        { name: "うさこ", text: "うん……。今日は、いい夢が見られそう。", speaker: "usako", showImgId: "img-usako-epiphany", posClass: "left-chara" },
-        { name: "うさこ", text: "グガー……。", speaker: "usako", showImgId: "img-usako-normal", posClass: "gorogoro-chara", completeStepId: "universe-sine" }
+        { name: "うさこ", text: "うん……。ありがとう！今日は、いい夢が見られそう。", speaker: "usako", showImgId: "img-usako-epiphany", posClass: "left-chara" },
+        { name: "うさこ", text: "グガー……。", speaker: "usako", showImgId: "img-usako-normal", posClass: "gorogoro-chara" }
     ]
 };

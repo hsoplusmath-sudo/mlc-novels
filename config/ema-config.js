@@ -2,7 +2,7 @@ window.EMA_MASTER = [
   {
     id: "ema_universe-sine",
     title: "月とサイン コース修了",
-    src: "../../assets/ema/ema_universe-sinesine.webp",
+    src: "../../assets/ema/ema_universe-sine.webp",
     unlockBy: "universe-sine"
   }
 ];

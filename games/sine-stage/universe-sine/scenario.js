@@ -227,7 +227,7 @@ window.storyFlow["universe-sine"] = {
             posClass: "left-chara"
         },
         {
-            name: "みねるふ",
+            name: "ミネルフ",
             text: "1本だけじゃなかったの？",
             speaker: "mineruf",
             showImgId: "img-mineruf-normal",
@@ -241,7 +241,7 @@ window.storyFlow["universe-sine"] = {
             posClass: "left-chara"
         },
         {
-            name: "みねるふ",
+            name: "ミネルフ",
             text: "早く寝た方がいいよ！！",
             speaker: "mineruf",
             showImgId: "img-mineruf-angry",
@@ -341,6 +341,6 @@ window.storyFlow["universe-sine-true"] = {
         { name: "うさこ", text: "わぁぁぁ。うれしい!!!!", speaker: "usako", showImgId: "img-usako-shocked", posClass: "left-chara" },
         { name: "ミネルフ", text: "ふっ。今夜はもう寝ろ。", speaker: "mineruf", showImgId: "img-mineruf-angry", posClass: "right-chara" },
         { name: "うさこ", text: "うん……。ありがとう！今日は、いい夢が見られそう。", speaker: "usako", showImgId: "img-usako-epiphany", posClass: "left-chara" },
-        { name: "うさこ", text: "グガー……。", speaker: "usako", showImgId: "img-usako-normal", posClass: "gorogoro-chara" }
+        { name: "うさこ", text: "グガー……。", speaker: "usako", showImgId: "img-usako-normal", posClass: "gorogoro-chara", partnerAction: { id: "img-mineruf-normal", class: "hidden-chara" } }
     ]
 };

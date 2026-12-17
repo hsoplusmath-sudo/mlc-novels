@@ -34,8 +34,11 @@ DL：5887
 https://commons.nicovideo.jp/material/nc163924
 
 
-jinja-icho
+[jinja-icho]opentracks
 神社に続くイチョウ並木.mp3
+written by alaki paca
+DL：2084
+https://opentracks.com/bgm/detail/23026
 
 [france_italia]
 フランスって…イタリア？ written by Masuo（OpenTracks　2026.11.4）
@@ -56,8 +59,17 @@ https://bgmer.net/music/352/
 YouTube収益化OK
 クレジット表記任意
 
-escort
-shizukana-tikurin
+[shizukana-tikurin]
+Open Tracks マニーラ
+https://opentracks.com/bgm/detail/23701
+
+[escort]opentracks
+Escort
+written by もっぴーさうんど
+DL：196051
+https://opentracks.com/bgm/detail/12633
+
+
 garden-party
 
 

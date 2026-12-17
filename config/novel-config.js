@@ -47,9 +47,9 @@ window.BGM_MASTER = [
     { id: "namida", src: "../../assets/bgm/bgm_namidanokessyo.opus",
       credit: { text: "涙の結晶 / BGMer", url: "https://bgmer.net/music/352/" } },
     { id: "garden-party",  src: "../../assets/bgm/bgm_garden-party.mp3" },  // ★credit未確認
-    { id: "escort",  src: "../../assets/bgm/bgm_escort.opus" },  // ★credit未確認
-    { id: "shizukana-tikurin",  src: "../../assets/bgm/bgm_shizukana-tikurin.mp3" },  // ★credit未確認
-    { id: "jinja-icho",  src: "../../assets/bgm/bgm_jinja-icho.mp3" },  // ★credit未確認
+    { id: "escort",  src: "../../assets/bgm/bgm_escort.opus",credit: { text: "Escort / もっぴーさうんど(OpenTracks)", url: "https://opentracks.com/bgm/detail/12633" } }, 
+    { id: "shizukana-tikurin",  src: "../../assets/bgm/bgm_shizukana-tikurin.mp3", credit: { text: "静かな竹林 / マニーラ(OpenTracks)", url: "https://opentracks.com/bgm/detail/23701" } }, 
+    { id: "jinja-icho",  src: "../../assets/bgm/bgm_jinja-icho.mp3" , credit: { text: "神社に続くイチョウ並木 / alaki paca(OpenTracks)", url: "https://opentracks.com/bgm/detail/23026" }}, 
 
     { id: "sanpo",  src: "../../assets/bgm/itumonosanpomiti.mp3",
       credit: { text: "いつもの散歩道 / Merry bad ending", url: "https://commons.nicovideo.jp/material/nc426166" } },
@@ -102,17 +102,17 @@ window.BG_MASTER = [
       credit: { text: "buritora / stock.adobe.com" } },
 
     // 神社
-    { id: "kinjo-jinja", src: "../../assets/bg/bg_image-jinja.webp" },  // ★credit未確認
-    { id: "ryuchin-jinja", src: "../../assets/bg/ryuchin-jinja.webp" },  // ★credit未確認
+    { id: "kinjo-jinja", src: "../../assets/bg/bg_image-jinja.webp", credit: { text: "Canva で作成した画像" } },
+    { id: "ryuchin-jinja", src: "../../assets/bg/ryuchin-jinja.webp", credit: { text: "製作者撮影写真" }  }, 
     { id: "sanmine-torii", src: "../../assets/bg/bg_sanmine-torii.webp",
       credit: { text: "Canva で作成した画像" } },
     { id: "itukushima-misen", src: "../../assets/bg/bg_itukushima-misen.webp",
       credit: { text: "Canva で作成した画像" } },
 
     // 自然
-    { id: "nohara", src: "../../assets/bg/bg_nohara.webp" },  // ★credit未確認
-    { id: "manabiya", src: "../../assets/bg/bg_manabiya.webp" },  // ★credit未確認
-    { id: "sunny-sky", src: "../../assets/bg/bg_sunny-sky.webp" },  // ★credit未確認
+    { id: "nohara", src: "../../assets/bg/bg_nohara.webp", credit: { text: "Canva で作成した画像" } }, 
+    { id: "manabiya", src: "../../assets/bg/bg_manabiya.webp", credit: { text: "Canva で作成した画像" } },
+    { id: "sunny-sky", src: "../../assets/bg/bg_sunny-sky.webp", credit: { text: "Canva で作成した画像" } }, 
     { id: "night-sky", src: "../../assets/bg/bg_night-sky.webp",
       credit: { text: "AQ-taro Images / stock.adobe.com" } },
 

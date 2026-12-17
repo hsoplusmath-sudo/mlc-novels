@@ -258,10 +258,32 @@ window.storyFlow["starter"] = {
       showImgId: "img-hero-happy",
       posClass: "left-chara"
     },
-
+    {
+      name: "ヒーロー",
+      text: "それでは「はじまりの絵馬」を授けるよ!!",
+      speaker: "hero",
+      showImgId: "img-hero-happy",
+      posClass: "left-chara",
+      completeStepId: "tutorial",
+      popupImg: "ema_tutorial"
+    },
     {
       name: "うさこ",
-      text: "これから、いろんなレッスンを楽しみたいな！",
+      text: "ええええええええええええ！",
+      speaker: "usako",
+      showImgId: "img-usako-epiphany",
+      posClass: "right-chara"
+    },
+    {
+      name: "ヒーロー",
+      text: "コースをクリアすると「絵馬」がもらえるよ！",
+      speaker: "hero",
+      showImgId: "img-hero-happy",
+      posClass: "left-chara"
+    },
+    {
+      name: "うさこ",
+      text: "ありがとう！！わたしの絵馬帳に大切にしまっておくね",
       speaker: "usako",
       showImgId: "img-usako-normal",
       posClass: "right-chara"
@@ -269,7 +291,7 @@ window.storyFlow["starter"] = {
 
     {
       name: "ヒーロー",
-      text: "ゆっくり、自分のペースで楽しんでね！",
+      text: "これからレッスンは、ゆっくり、自分のペースで楽しんでね！",
       speaker: "hero",
       showImgId: "img-hero-happy",
       posClass: "left-chara",

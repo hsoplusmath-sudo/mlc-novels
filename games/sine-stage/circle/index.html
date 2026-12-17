@@ -15,18 +15,23 @@
 <div id="novel-header-bar" class="story-header-bar">Masu Lesson Class</div>
 
 <div id="stage-selector" class="selector-screen" style="background-image: url('../../../assets/bg/bg_classroom.webp');">
-    <div class="novel-content-wrapper">
-    <div class="novel-top-title">サインってなに？</div>
-    <p class="novel-top-subtitle">今をまなぶ、ますレッスン🎵</p>
-    <div class="stage-menu-list">
-        <button id="start-lesson-btn-image" class="menu-btn active-stage">
+  <div class="novel-content-wrapper with-chara">
+
+    <div class="top-left">
+      <div class="novel-top-title">サインってなに？</div>
+      <p class="novel-top-subtitle">サインの意味と、すごい定理</p>
+      <div class="stage-menu-list">
+        <button id="start-lesson-btn" class="menu-btn active-stage">
           <span class="moving-arrow">🖼️</span> サインのイメージ 編
         </button>
-        <button id="start-lesson-btn-rikai" class="menu-btn active-stage">
+        <button id="start-lesson-btn-rikai" class="menu-btn">
           <span class="moving-arrow">✒️</span> バッチリ理解 編
         </button>
+      </div>
     </div>
-    </div>
+
+    <img id="top-chara-img" class="top-chara" data-chara-id="img-usagi-happy" src="" alt="" style="display:none;">
+  </div>
 </div>
 
 <div id="game-stage-area" class="stage-area" style="display: none;">
@@ -69,41 +74,19 @@
 
 <script>
 window.addEventListener('load', function() {
-    (function($) {
-    // レッスンスタートボタンの処理
-    $('#start-lesson-btn-image').on('click', function() {
-        if (typeof startSelectedStage === "function") {
-            $('#stage-selector').hide();
-            $('#game-stage-area').show();
-            $('#game-message-window').show();
-            $('#game-control-bar').show();
-            startSelectedStage('msg_welcome', false, '', 'circle-sine');
-        } else {
-            alert("ゲームエンジンが読み込まれていません。");
-        }
-    });
-})(jQuery);
 
-});
-</script>
+    function bindStage(buttonId, route, isLocked, password, storyKey) {
+        document.getElementById(buttonId).addEventListener('click', function() {
+            if (typeof startSelectedStage !== "function") {
+                alert("ゲームエンジンが読み込まれていません。");
+                return;
+            }
+            startSelectedStage(route, isLocked, password, storyKey);
+        });
+    }
 
-<script>
-window.addEventListener('load', function() {
-    (function($) {
-    // レッスンスタートボタンの処理
-    $('#start-lesson-btn-rikai').on('click', function() {
-        if (typeof startSelectedStage === "function") {
-            $('#stage-selector').hide();
-            $('#game-stage-area').show();
-            $('#game-message-window').show();
-            $('#game-control-bar').show();
-            startSelectedStage('sine_hs', false, '', 'circle-sine');
-        } else {
-            alert("ゲームエンジンが読み込まれていません。");
-        }
-    });
-})(jQuery);
-
+    bindStage('start-lesson-btn', 'msg_welcome', false, '', 'circle-sine');
+    bindStage('start-lesson-btn-rikai', 'sine_hs', false,  '', 'circle-sine');
 });
 </script>
 

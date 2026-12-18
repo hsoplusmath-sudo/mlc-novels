@@ -237,7 +237,7 @@ window.storyFlow["universe-sine"] = {
             speaker: "mineruf",
             showImgId: "img-mineruf-normal",
             posClass: "right-chara",
-            popupLink: "#usakonote",
+            popupLink: "#usakonote-popup",
             popupBtnText: "うさこのノートを見てね(改善する)"
         },
           {

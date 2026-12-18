@@ -264,12 +264,11 @@ window.storyFlow["starter"] = {
       speaker: "hero",
       showImgId: "img-hero-happy",
       posClass: "left-chara",
-      completeStepId: "tutorial",
       popupImg: "ema_tutorial"
     },
     {
       name: "うさこ",
-      text: "ええええええええええええ！",
+      text: "えええええええええええぇぇぇぇぇぇぇぇぇぇ！",
       speaker: "usako",
       showImgId: "img-usako-epiphany",
       posClass: "right-chara"
@@ -286,7 +285,8 @@ window.storyFlow["starter"] = {
       text: "ありがとう！！わたしの絵馬帳に大切にしまっておくね",
       speaker: "usako",
       showImgId: "img-usako-normal",
-      posClass: "right-chara"
+      posClass: "right-chara",
+      completeStepId: "tutorial"
     },
 
     {

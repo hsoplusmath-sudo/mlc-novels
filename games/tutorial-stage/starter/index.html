@@ -2,7 +2,7 @@
 <html lang="ja">
 
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>チュートリアル</title>
+  <title>このゲームについて｜ますレッスン教室</title>
   <style>html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }</style>
 </head>
 <body>
@@ -15,19 +15,23 @@
 <div id="novel-header-bar" class="story-header-bar">Masu Lesson Class</div>
 
 <div id="stage-selector" class="selector-screen" style="background-image: url('../../../assets/bg/bg_nohara.webp');">
-    <div class="novel-content-wrapper">
-    <div class="novel-top-title">初めての方へ</div>
-    <p class="novel-top-subtitle">今をまなぶ、ますレッスン🎵</p>
-    <div class="stage-menu-list">
-        <button id="start-lesson-btn-tutorial" class="menu-btn active-stage">
-          <span class="moving-arrow">🔰</span> チュートリアル
-        </button>
+  <div class="novel-content-wrapper with-chara">
 
-        <button id="start-lesson-btn-concept" class="menu-btn active-stage">
-          <span class="moving-arrow">🗺️</span> コンセプト
+    <div class="top-left">
+      <div class="novel-top-title">このゲームについて</div>
+      <p class="novel-top-subtitle">今をまなぶ、ますレッスン🎵</p>
+      <div class="stage-menu-list">
+        <button id="start-lesson-btn" class="menu-btn active-stage">
+          <span class="moving-arrow">🔰</span> 初めての方へ（チュートリアル）
         </button>
+        <button id="start-concept-btn" class="menu-btn">
+          <span class="moving-arrow">🗺️</span> ゲームコンセプト
+        </button>
+      </div>
     </div>
-    </div>
+
+    <img id="top-chara-img" class="top-chara" data-chara-id="img-usako-normal" src="" alt="" style="display:none;">
+  </div>
 </div>
 
 <div id="game-stage-area" class="stage-area" style="display: none;">
@@ -70,49 +74,27 @@
 
 <script>
 window.addEventListener('load', function() {
-    (function($) {
-    // レッスンスタートボタンの処理
-    $('#start-lesson-btn-concept').on('click', function() {
-        if (typeof startSelectedStage === "function") {
-            $('#stage-selector').hide();
-            $('#game-stage-area').show();
-            $('#game-message-window').show();
-            $('#game-control-bar').show();
-            startSelectedStage('concept_start', false, '', 'concept');
-        } else {
-            alert("ゲームエンジンが読み込まれていません。");
-        }
-    });
-})(jQuery);
 
-});
-</script>
+    function bindStage(buttonId, route, isLocked, password, storyKey) {
+        document.getElementById(buttonId).addEventListener('click', function() {
+            if (typeof startSelectedStage !== "function") {
+                alert("ゲームエンジンが読み込まれていません。");
+                return;
+            }
+            startSelectedStage(route, isLocked, password, storyKey);
+        });
+    }
 
-<script>
-window.addEventListener('load', function() {
-    (function($) {
-    // レッスンスタートボタンの処理
-    $('#start-lesson-btn-tutorial').on('click', function() {
-        if (typeof startSelectedStage === "function") {
-            $('#stage-selector').hide();
-            $('#game-stage-area').show();
-            $('#game-message-window').show();
-            $('#game-control-bar').show();
-            startSelectedStage('msg_welcome', false, '', 'starter');
-        } else {
-            alert("ゲームエンジンが読み込まれていません。");
-        }
-    });
-})(jQuery);
-
+    bindStage('start-lesson-btn', 'msg_welcome', false, '', 'starter');
+    bindStage('start-concept-btn', 'concept_start', false, "", 'concept');
 });
 </script>
 
 <!-- 音声プレイヤー（共通） -->
 <audio id="novel-bgm" loop="" preload="auto"></audio>
 <script src="../../../core/common-loader.js"></script>
-<script src="./concept.js"></script>
 <script src="./scenario.js"></script>
+<script src="./concept.js"></script>
 
 </body>
 </html>

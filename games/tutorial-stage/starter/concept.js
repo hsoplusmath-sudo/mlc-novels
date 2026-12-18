@@ -142,6 +142,7 @@ window.storyFlow["concept"] = {
       showImgId: "img-usako-epiphany",
       posClass: "center-chara",
       bg: "living-room",
+      completeStepId: "concept",
       nextRoute: "concept_title"
     }
   ],

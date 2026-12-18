@@ -1,6 +1,36 @@
-if (!window.storyFlow) {
-    window.storyFlow = {};
-}
+if (!window.storyFlow) { window.storyFlow = {}; }
+
+window.ML_POPUPS = window.ML_POPUPS || {};
+
+window.ML_POPUPS["usakonote-popup"] = {
+  title: "ちょっとしたヒント",
+  blocks: [
+    { type: "html",
+      html: `
+        [custom_content_widget post_id="59907"]
+
+        <div style="padding: 12px 8px; text-align: center; line-height: 1.9;">
+        <p style="font-size:1.1em; font-weight:bold;">
+            困ったときは、ここをのぞいてみよう！
+          </p>
+          <p>
+            レッスンの途中には、
+            説明やヒントを見るためのボタンが
+            出てくることがあるよ。
+          </p>
+          <p>
+            分からないときは、無理に進まず、
+            ゆっくり考えてみてね。
+          </p>
+          <p style="margin-top:18px;">
+            <strong>自分のペースで楽しもう！</strong>
+          </p>
+        </div>
+      `}
+  ]
+};
+
+
 
 /* 通常ステージ */
 window.storyFlow["universe-sine"] = {
@@ -203,12 +233,29 @@ window.storyFlow["universe-sine"] = {
         },
         {
             name: "ミネルフ",
-            text: "分からなくなったら、月を見ればいい。",
+            text: "眠ったみたいだな。どれどれ、うさこの頭の中は？",
+            speaker: "mineruf",
+            showImgId: "img-mineruf-normal",
+            posClass: "right-chara",
+            popupLink: "",
+            popupBtnText: "うさこのノートを見てね(改善する)"
+        },
+          {
+            name: "ミネルフ",
+            text: "ふむふむ、「宇宙のこと」が分かるように導いてあげよう。",
             speaker: "mineruf",
             showImgId: "img-mineruf-normal",
             posClass: "right-chara"
+        },
+        {
+            name: "ミネルフ",
+            text: "もし分からなくなったら、月を見ればいい。",
+            speaker: "mineruf",
+            showImgId: "img-mineruf-normal",
+            posClass: "center-chara"
         }
     ],
+    
     first_bad: [
         {
             name: "うさこ",

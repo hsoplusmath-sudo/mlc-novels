@@ -256,7 +256,8 @@ window.storyFlow["starter"] = {
       text: "うん！これでちょっとした練習はおしまい。",
       speaker: "hero",
       showImgId: "img-hero-happy",
-      posClass: "left-chara"
+      posClass: "left-chara",
+      completeStepId: "tutorial"
     },
     {
       name: "ヒーロー",
@@ -285,8 +286,7 @@ window.storyFlow["starter"] = {
       text: "ありがとう！！わたしの絵馬帳に大切にしまっておくね",
       speaker: "usako",
       showImgId: "img-usako-normal",
-      posClass: "right-chara",
-      completeStepId: "tutorial"
+      posClass: "right-chara"
     },
 
     {

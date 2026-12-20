@@ -1,34 +1,33 @@
 /**
  * 数学的帰納法：3分ミニゲーム
- * 思想：分かっているものから、分からないものを確かめる。
- *       数字だけでは説明しきれないから、文字を使う。
+ * 思想：分かっているもの（前のこと）を使って、分からないものを確かめる。
  *
- * 構成：10→11（ウォームアップ）
- *       → 問題提示・つまずきの分岐
- *       → n=100は分かってる → n=101の左辺と右辺が一緒
- *       → 102／99→100を自分で選んで試す（100は特別じゃない）
- *       → 終わらない体験（ループ）→ 並べると数字だけ違う → □ → k
- *       → 10→11に戻る
- *       → n=1 → 自分の言葉で確認 → まとめ
+ * Part1（起）：まとめノートを見せる →「手順②がよく分からない」
+ * Part2：n=10は先生が確かめた → n=11の左辺と右辺が一緒
+ *        → 9→10 ／ 11→12→13 を自分で選んで試す
+ * Part3：もっと調べる［全部1つずつ］［文字を使う］→ □ → k
+ *        →「仮定する」の意味を突き詰める
+ * Part4：「大事なこと忘れてるよね」→ さかのぼると n=1 → 手順①
+ *        → ノートで整理 → 答案をしっかり書く
  */
 
 window.POPUP_MASTER = [
-  { id: "induction_warm",          src: "./imgs/induction_warm.webp"},          // 1+…+10=55 / 1+…+11=？
-  { id: "induction_problem",       src: "./imgs/induction_problem.webp"},       // 問題文：1+2+…+n = n(n+1)/2
-  { id: "induction_lineup",        src: "./imgs/induction_lineup.webp"},        // n=100,101,102 の式を並べる（…と続く）
-  { id: "induction_100",           src: "./imgs/induction_100.webp"},           // n=100：左辺 1+…+100=5050、右辺 100×101/2=5050 ✓「分かってる」
-  { id: "induction_101_q",         src: "./imgs/induction_101_q.webp"},         // n=101：左辺 1+…+101=？ 右辺 101×102/2
-  { id: "induction_101_a",         src: "./imgs/induction_101_a.webp"},         // 左辺 =(1+…+100)+101 = 100×101/2 + 101（1+…+100を「分かってる」で囲む）
-  { id: "induction_101_b",         src: "./imgs/induction_101_b.webp"},         // =101/2×(100+2) = 101×102/2 ＝ 右辺 ✓
-  { id: "induction_102",           src: "./imgs/induction_102.webp"},           // 1+…+102 =(1+…+101)+102 = 101×102/2+102 = 102×103/2 ✓
-  { id: "induction_99",            src: "./imgs/induction_99.webp"},            // 1+…+100 =(1+…+99)+100 = 99×100/2+100 = 100×101/2 ✓
-  { id: "induction_chain",         src: "./imgs/induction_chain.webp"},         // …→99→100→101→102→103→… 矢印がどこまでも続く
-  { id: "induction_compare",       src: "./imgs/induction_compare.webp"},       // 3行並べる：99→100、100→101、101→102 の計算（色なし）
-  { id: "induction_compare_color", src: "./imgs/induction_compare_color.webp"}, // 同じ3行で、変わる数字だけ色付き
-  { id: "induction_box",           src: "./imgs/induction_box.webp"},           // □×(□+1)/2 + (□+1) = (□+1)×(□+2)/2
-  { id: "induction_k_step",        src: "./imgs/induction_k_step.webp"},        // □→k：k(k+1)/2 + (k+1) = (k+1)(k+2)/2
-  { id: "induction_k_assume",      src: "./imgs/induction_k_assume.webp"},      // k(k+1)/2 の部分を「kまでの和（分かってる）」で囲む
-  { id: "induction_summary",       src: "./imgs/induction_summary.webp"}        // ①n=1で成り立つ ②kで成り立つ→k+1でも成り立つ
+  { id: "note_full",         src: "./imgs/note_full.webp"},         // まとめノート全体（手順①②③＋ドミノ）
+  { id: "note_step2",        src: "./imgs/note_step2.webp"},        // ノートの手順②を拡大
+  { id: "note_step1",        src: "./imgs/note_step1.webp"},        // ノートの手順①を拡大
+  { id: "ind_problem",       src: "./imgs/ind_problem.webp"},       // 1+2+…+n = n(n+1)/2
+  { id: "ind_10",            src: "./imgs/ind_10.webp"},            // n=10：左辺 1+…+10=55、右辺 10×11/2=55 ✓（先生が確かめた）
+  { id: "ind_11_q",          src: "./imgs/ind_11_q.webp"},          // n=11：左辺 1+…+11=？ 右辺 11×12/2
+  { id: "ind_11_a",          src: "./imgs/ind_11_a.webp"},          // 左辺=(1+…+10)+11 = 10×11/2 + 11（1+…+10を「分かってる」で囲む）
+  { id: "ind_11_b",          src: "./imgs/ind_11_b.webp"},          // =11/2×(10+2) = 11×12/2 ＝ 右辺 ✓
+  { id: "ind_9",             src: "./imgs/ind_9.webp"},             // 1+…+10 =(1+…+9)+10 = 9×10/2+10 = 10×11/2 ✓
+  { id: "ind_12_13",         src: "./imgs/ind_12_13.webp"},         // 11×12/2+12 = 12×13/2 ✓ ／ 12×13/2+13 = 13×14/2 ✓
+  { id: "ind_chain",         src: "./imgs/ind_chain.webp"},         // …→9→10→11→12→13→… 矢印がどこまでも続く
+  { id: "ind_compare",       src: "./imgs/ind_compare.webp"},       // 9→10、10→11、11→12 の計算を3行並べる（変わる数字だけ色付き）
+  { id: "ind_box",           src: "./imgs/ind_box.webp"},           // □×(□+1)/2 + (□+1) = (□+1)×(□+2)/2
+  { id: "ind_k",             src: "./imgs/ind_k.webp"},             // k(k+1)/2 + (k+1) = (k+1)(k+2)/2（k(k+1)/2 に「kまでの和」）
+  { id: "ind_back",          src: "./imgs/ind_back.webp"},          // 10←9←8←…←2←1 さかのぼる矢印、最後の1に「？」
+  { id: "ind_answer",        src: "./imgs/ind_answer.webp"}         // 完成答案（[1] n=1、[2] 仮定①→k+1、まとめ）
 ];
 
 if (!window.storyFlow) {  window.storyFlow = {}; }
@@ -36,7 +35,7 @@ if (!window.storyFlow) {  window.storyFlow = {}; }
 window.storyFlow["math-induction"] = {
 
   // ========================================
-  // 1. 導入：ウォームアップ（前の計算を使う）
+  // Part1（起）：まとめノートを見せる
   // ========================================
   msg_welcome: [
     {
@@ -50,192 +49,80 @@ window.storyFlow["math-induction"] = {
     },
     {
       name: "先生",
-      text: "説明より、体験したほうが早いよ。まずはウォームアップ！",
-      speaker: "usagi",
-      showImgId: "img-usagi-happy",
-      posClass: "left-chara"
-    },
-    {
-      name: "先生",
-      text: "1＋2＋…＋10 を計算すると 55 になるんだけど、じゃあ 1＋2＋…＋11 は？",
-      speaker: "usagi",
-      showImgId: "img-usagi-happy",
-      posClass: "center-chara",
-      popupImg: "induction_warm",
-      choices: [
-        { text: "66になるね", nextRoute: "warm_ok" },
-        { text: "計算するからちょっと待って", nextRoute: "warm_slow" }
-      ]
-    }
-  ],
-
-  warm_slow: [
-    {
-      name: "うさこ",
-      text: "1＋2＝3、＋3＝6、＋4＝10……",
-      speaker: "usako",
-      showImgId: "img-usako-sad",
-      posClass: "right-chara"
-    },
-    {
-      name: "先生",
-      text: "最初から計算してもいいけど、10までの答えはもう分かっているよね。そこを使えないかな？",
+      text: "数学的帰納法は、こんなん。まとめノートを見てみて！",
       speaker: "usagi",
       showImgId: "img-usagi-happy",
       posClass: "left-chara",
-      popupImg: "induction_warm"
+      popupImg: "note_full"
     },
     {
       name: "うさこ",
-      text: "あっ、55に11を足せばいいんだ！",
-      speaker: "usako",
-      showImgId: "img-usako-epiphany",
-      posClass: "right-chara",
-      choices: [
-        { text: "66！", nextRoute: "warm_ok" }
-      ]
-    }
-  ],
-
-  warm_ok: [
-    {
-      name: "うさこ",
-      text: "55に11を足すだけだもん。66！",
-      speaker: "usako",
-      showImgId: "img-usako-epiphany",
-      posClass: "right-chara"
-    },
-    {
-      name: "先生",
-      text: "そう！10までの答えが分かっていれば、11までの答えもすぐ分かる。",
-      speaker: "usagi",
-      showImgId: "img-usagi-happy",
-      posClass: "left-chara"
-    },
-    {
-      name: "先生",
-      text: "「分かってるものを使って、次を確かめる」。これが今日の主役だよ。",
-      speaker: "usagi",
-      showImgId: "img-usagi-epiphany",
-      posClass: "left-chara",
-      choices: [
-        { text: "本題へ！", nextRoute: "main_problem" }
-      ]
-    }
-  ],
-
-
-  // ========================================
-  // 2. 問題提示・つまずきの分岐
-  // ========================================
-  main_problem: [
-    {
-      name: "先生",
-      text: "今日の問題はこれ。この式が、どんな自然数 n でも成り立つことを証明したいんだ。",
-      speaker: "usagi",
-      showImgId: "img-usagi-happy",
-      posClass: "left-chara",
-      popupImg: "induction_problem"
-    },
-    {
-      name: "うさこ",
-      text: "うっ……",
-      speaker: "usako",
-      showImgId: "img-usako-sad",
-      posClass: "right-chara",
-      popupImg: "induction_problem"
-    },
-    {
-      name: "先生",
-      text: "どこが分からない？",
-      speaker: "usagi",
-      showImgId: "img-usagi-happy",
-      posClass: "center-chara",
-      popupImg: "induction_problem",
-      choices: [
-        { text: "そもそも何を証明してるの？", nextRoute: "route_meaning" },
-        { text: "kとk＋1が出てくると分からない", nextRoute: "route_step" }
-      ]
-    }
-  ],
-
-  // ① 問題の意味が分からない
-  route_meaning: [
-    {
-      name: "先生",
-      text: "nに数を入れてみよう。n＝100、101、102だと、こうなるね。",
-      speaker: "usagi",
-      showImgId: "img-usagi-happy",
-      posClass: "left-chara",
-      popupImg: "induction_lineup"
-    },
-    {
-      name: "先生",
-      text: "これを「全部」証明するんだよ。103も、1000も、1億も。",
-      speaker: "usagi",
-      showImgId: "img-usagi-happy",
-      posClass: "left-chara",
-      popupImg: "induction_lineup"
-    },
-    {
-      name: "うさこ",
-      text: "えっ、自然数ってずっと続くよね。無限にあるじゃん！ムリ！",
-      speaker: "usako",
-      showImgId: "img-usako-shocked",
-      posClass: "right-chara"
-    },
-    {
-      name: "先生",
-      text: "1個ずつはムリだね。だから、さっきの「55→66」みたいに、次へ次へとつなげられるかを考えるんだ。",
-      speaker: "usagi",
-      showImgId: "img-usagi-happy",
-      posClass: "left-chara",
-      choices: [
-        { text: "n＝100から確かめてみる", nextRoute: "route_step" }
-      ]
-    }
-  ],
-
-
-  // ========================================
-  // 3. n=100は分かってる → n=101を確かめる
-  // ========================================
-  route_step: [
-    {
-      name: "先生",
-      text: "まず n＝100 のとき。左辺は、先生が地道に足しておいたよ。5050！",
-      speaker: "usagi",
-      showImgId: "img-usagi-happy",
-      posClass: "left-chara",
-      popupImg: "induction_100"
-    },
-    {
-      name: "うさこ",
-      text: "右辺は 100×101÷2 ＝ 5050。左辺と右辺が一緒。成り立ってる！",
+      text: "手順①、②、③……。①の「P(1)が真」と、③の「だから全部」は、なんとなく分かる。",
       speaker: "usako",
       showImgId: "img-usako-normal",
       posClass: "right-chara",
-      popupImg: "induction_100"
+      popupImg: "note_full"
+    },
+    {
+      name: "うさこ",
+      text: "でも、②が呪文みたい……",
+      speaker: "usako",
+      showImgId: "img-usako-sad",
+      posClass: "right-chara",
+      popupImg: "note_step2"
     },
     {
       name: "先生",
-      text: "これで、1＋2＋…＋100 ＝ 100×101÷2 は「分かってる」ことになったね。",
+      text: "手順②がよく分からないよね。説明より、体験したほうが早いよ。",
       speaker: "usagi",
-      showImgId: "img-usagi-epiphany",
+      showImgId: "img-usagi-happy",
       posClass: "left-chara",
-      popupImg: "induction_100"
+      choices: [
+        { text: "体験してみる！", nextRoute: "part2" }
+      ]
+    }
+  ],
+
+
+  // ========================================
+  // Part2：10までの和 → 11までの和
+  // ========================================
+  part2: [
+    {
+      name: "先生",
+      text: "この式で考えるよ。どんな自然数 n でも成り立つ、っていう式なんだ。",
+      speaker: "usagi",
+      showImgId: "img-usagi-happy",
+      posClass: "left-chara",
+      popupImg: "ind_problem"
     },
     {
       name: "先生",
-      text: "じゃあ、まだ分からない n＝101 を確かめよう。左辺の 1＋2＋…＋101 はどう計算する？",
+      text: "n＝10 のときは、僕が確かめておいたよ。1＋2＋…＋10 を地道に足すと 55。右辺も 10×11÷2＝55。",
+      speaker: "usagi",
+      showImgId: "img-usagi-happy",
+      posClass: "left-chara",
+      popupImg: "ind_10"
+    },
+    {
+      name: "うさこ",
+      text: "左辺と右辺が一緒。n＝10 は成り立つって「分かってる」んだね。",
+      speaker: "usako",
+      showImgId: "img-usako-normal",
+      posClass: "right-chara",
+      popupImg: "ind_10"
+    },
+    {
+      name: "先生",
+      text: "じゃあ、まだ分からない n＝11 を確かめよう。左辺の 1＋2＋…＋11 はどう計算する？",
       speaker: "usagi",
       showImgId: "img-usagi-happy",
       posClass: "center-chara",
-      popupImg: "induction_101_q",
+      popupImg: "ind_11_q",
       choices: [
         { text: "和の公式で計算する", nextRoute: "ng_formula" },
-        { text: "与えられた式に n＝101 を代入する", nextRoute: "ng_substitute" },
-        { text: "1＋…＋100 に注目する", nextRoute: "step_ok" }
+        { text: "与えられた式に n＝11 を代入する", nextRoute: "ng_substitute" },
+        { text: "1＋…＋10 に注目する", nextRoute: "step_11" }
       ]
     }
   ],
@@ -243,15 +130,15 @@ window.storyFlow["math-induction"] = {
   step_retry: [
     {
       name: "先生",
-      text: "もう一回。分かってるものは何だったかな？ 1＋2＋…＋101 はどう計算する？",
+      text: "もう一回。分かってるものは何だったかな？ 1＋2＋…＋11 はどう計算する？",
       speaker: "usagi",
       showImgId: "img-usagi-happy",
       posClass: "center-chara",
-      popupImg: "induction_101_q",
+      popupImg: "ind_11_q",
       choices: [
         { text: "和の公式で計算する", nextRoute: "ng_formula" },
-        { text: "与えられた式に n＝101 を代入する", nextRoute: "ng_substitute" },
-        { text: "1＋…＋100 に注目する", nextRoute: "step_ok" }
+        { text: "与えられた式に n＝11 を代入する", nextRoute: "ng_substitute" },
+        { text: "1＋…＋10 に注目する", nextRoute: "step_11" }
       ]
     }
   ],
@@ -266,32 +153,25 @@ window.storyFlow["math-induction"] = {
     },
     {
       name: "先生",
-      text: "今回は、この公式そのものを帰納法で証明する練習だよ。証明したい式を、最初から根拠にはできないね。",
+      text: "ストップ！その公式、いま証明しようとしてる式そのものだよ。",
       speaker: "usagi",
       showImgId: "img-usagi-epiphany",
       posClass: "left-chara",
-      popupImg: "induction_problem"
+      popupImg: "ind_problem"
     },
     {
       name: "うさこ",
-      text: "前に習った公式でも使えないの？",
+      text: "でも、この公式は前に習ったよ？",
       speaker: "usako",
       showImgId: "img-usako-sad",
       posClass: "right-chara"
     },
     {
       name: "先生",
-      text: "前に、ほかの方法で証明したかもしれないね。でも今日は帰納法で示す問題だから、使ったらダメ！",
+      text: "前に、ほかの方法で証明したかもしれないね。でも今日は帰納法で示すから、使ったらダメ！",
       speaker: "usagi",
       showImgId: "img-usagi-happy",
-      posClass: "left-chara"
-    },
-    {
-      name: "うさこ",
-      text: "なるほど。証明したい式を、証明の根拠にしちゃダメなんだね！",
-      speaker: "usako",
-      showImgId: "img-usako-shocked",
-      posClass: "right-chara",
+      posClass: "left-chara",
       choices: [
         { text: "もう一回えらぶ", nextRoute: "step_retry" }
       ]
@@ -301,200 +181,168 @@ window.storyFlow["math-induction"] = {
   ng_substitute: [
     {
       name: "うさこ",
-      text: "101×102÷2 ＝ 5151！",
+      text: "11×12÷2 ＝ 66！",
       speaker: "usako",
       showImgId: "img-usako-normal",
       posClass: "right-chara"
     },
     {
       name: "先生",
-      text: "右辺の値は出せたね。でも、左辺の 1＋2＋…＋101 も同じ値になることは、まだ示せていないよ。",
+      text: "右辺の値は出せたね。でも、左辺の 1＋2＋…＋11 も66になることは、まだ示せていないよ。",
       speaker: "usagi",
       showImgId: "img-usagi-happy",
       posClass: "left-chara",
-      popupImg: "induction_101_q"
+      popupImg: "ind_11_q"
     },
     {
       name: "先生",
-      text: "ほかの方法で「成り立つ」って知ってても、今日は使ったらダメ！左辺から計算して、右辺にたどり着こう。",
+      text: "ほかの方法で知ってても、今日は使ったらダメ！左辺から計算して、右辺にたどり着こう。",
       speaker: "usagi",
       showImgId: "img-usagi-happy",
-      posClass: "left-chara"
-    },
-    {
-      name: "うさこ",
-      text: "そっか、答えを先に書いちゃってた……",
-      speaker: "usako",
-      showImgId: "img-usako-sad",
-      posClass: "right-chara",
+      posClass: "left-chara",
       choices: [
         { text: "もう一回えらぶ", nextRoute: "step_retry" }
       ]
     }
   ],
 
-  step_ok: [
+  step_11: [
     {
       name: "うさこ",
-      text: "1＋…＋100 は、さっき分かったよね！",
+      text: "1＋…＋10 は、先生が確かめてくれたよね！",
       speaker: "usako",
       showImgId: "img-usako-epiphany",
       posClass: "right-chara"
     },
     {
       name: "先生",
-      text: "そう、ショートカットするんだ。左辺を「分かってる部分」と「最後の101」に分けると……",
+      text: "そう、前のことを使うんだ。左辺を「分かってる部分」と「最後の11」に分けると……",
       speaker: "usagi",
       showImgId: "img-usagi-happy",
       posClass: "left-chara",
-      popupImg: "induction_101_a"
+      popupImg: "ind_11_a"
     },
     {
       name: "",
-      text: "100×101/2 ＋ 101",
+      text: "10×11/2 ＋ 11 ＝ 11/2 ×（10＋2）＝ 11×12/2",
       speaker: "none",
-      popupImg: "induction_101_a"
-    },
-    {
-      name: "先生",
-      text: "あとは 101/2 でくくるよ。",
-      speaker: "usagi",
-      showImgId: "img-usagi-happy",
-      posClass: "left-chara",
-      popupImg: "induction_101_b"
-    },
-    {
-      name: "",
-      text: "＝ 101/2 ×（100＋2）＝ 101×102/2",
-      speaker: "none",
-      popupImg: "induction_101_b"
+      popupImg: "ind_11_b"
     },
     {
       name: "うさこ",
-      text: "n＝101 の右辺そのままだ！左辺と右辺が一緒になった！",
+      text: "n＝11 の右辺そのままだ！左辺と右辺が一緒になった！",
       speaker: "usako",
       showImgId: "img-usako-shocked",
       posClass: "right-chara",
-      popupImg: "induction_101_b"
+      popupImg: "ind_11_b"
     },
     {
       name: "うさこ",
-      text: "公式は使ってないのに……100が分かってたから、101も確かめられたんだ！",
+      text: "公式は使ってないのに……10が分かってたから、11も確かめられたんだ！",
       speaker: "usako",
       showImgId: "img-usako-epiphany",
       posClass: "right-chara"
     },
     {
       name: "先生",
-      text: "「55→66」と同じことをしたんだよ。ほかの数でも試してみる？",
+      text: "ほかの数でも試してみる？",
       speaker: "usagi",
       showImgId: "img-usagi-happy",
       posClass: "center-chara",
       choices: [
-        { text: "102のときも分かるよね", nextRoute: "try_102" },
-        { text: "もしかして99→100もできるの？", nextRoute: "try_99" }
+        { text: "もしかして9→10もできる？", nextRoute: "try_9" },
+        { text: "11→12→13もいけそう！", nextRoute: "try_12" }
       ]
     }
   ],
 
-
-  // ========================================
-  // 4. 自分で試す：102 ／ 99→100
-  // ========================================
-  try_102: [
-    {
-      name: "うさこ",
-      text: "101までは、いま分かった。だから、そこに102を足せば……",
-      speaker: "usako",
-      showImgId: "img-usako-normal",
-      posClass: "right-chara",
-      popupImg: "induction_102"
-    },
-    {
-      name: "",
-      text: "101×102/2 ＋ 102 ＝ 102/2 ×（101＋2）＝ 102×103/2",
-      speaker: "none",
-      popupImg: "induction_102"
-    },
-    {
-      name: "うさこ",
-      text: "n＝102 の右辺と一緒！やっぱり分かった！",
-      speaker: "usako",
-      showImgId: "img-usako-epiphany",
-      posClass: "right-chara",
-      popupImg: "induction_102"
-    },
+  try_9: [
     {
       name: "先生",
-      text: "101が分かったから、102も分かったね。",
+      text: "やってみよう。もし 1＋…＋9 が分かっていたら、10までの和はどうなる？",
       speaker: "usagi",
       showImgId: "img-usagi-happy",
       posClass: "left-chara",
-      choices: [
-        { text: "もしかして99→100もできるの？", nextRoute: "try_99" },
-        { text: "これ、どこまでも続けられそう……", nextRoute: "keep_going" }
-      ]
-    }
-  ],
-
-  try_99: [
-    {
-      name: "先生",
-      text: "やってみよう。もし 1＋…＋99 が分かっていたら、100までの和はどうなる？",
-      speaker: "usagi",
-      showImgId: "img-usagi-happy",
-      posClass: "left-chara",
-      popupImg: "induction_99"
+      popupImg: "ind_9"
     },
     {
       name: "",
-      text: "99×100/2 ＋ 100 ＝ 100/2 ×（99＋2）＝ 100×101/2",
+      text: "9×10/2 ＋ 10 ＝ 10/2 ×（9＋2）＝ 10×11/2",
       speaker: "none",
-      popupImg: "induction_99"
+      popupImg: "ind_9"
     },
     {
       name: "うさこ",
-      text: "n＝100 の右辺と一緒！100は地道に足さなくても、99から分かるんだ！",
+      text: "n＝10 の右辺と一緒！先生が確かめた10も、9から分かるんだ！",
       speaker: "usako",
       showImgId: "img-usako-shocked",
       posClass: "right-chara",
-      popupImg: "induction_99"
+      popupImg: "ind_9"
+    },
+    {
+      name: "先生",
+      text: "10が特別なんじゃないね。前でも後でも、隣どうしなら同じことができる。",
+      speaker: "usagi",
+      showImgId: "img-usagi-happy",
+      posClass: "left-chara",
+      choices: [
+        { text: "11→12→13もいけそう！", nextRoute: "try_12" },
+        { text: "もっと調べたい！", nextRoute: "part3" }
+      ]
+    }
+  ],
+
+  try_12: [
+    {
+      name: "うさこ",
+      text: "11までは、いま分かった。だから、そこに12を足して……さらに13を足して……",
+      speaker: "usako",
+      showImgId: "img-usako-normal",
+      posClass: "right-chara",
+      popupImg: "ind_12_13"
+    },
+    {
+      name: "",
+      text: "11×12/2 ＋ 12 ＝ 12×13/2 ／ 12×13/2 ＋ 13 ＝ 13×14/2",
+      speaker: "none",
+      popupImg: "ind_12_13"
     },
     {
       name: "うさこ",
-      text: "100が特別なんじゃないんだ。前でも後でも、隣どうしなら同じことができる！",
+      text: "12も13も、右辺と一緒！前のことを使えば、次々分かる！",
       speaker: "usako",
       showImgId: "img-usako-epiphany",
       posClass: "right-chara",
+      popupImg: "ind_12_13"
+    },
+    {
+      name: "先生",
+      text: "11が分かれば12、12が分かれば13。ちゃんとつながったね。",
+      speaker: "usagi",
+      showImgId: "img-usagi-happy",
+      posClass: "left-chara",
       choices: [
-        { text: "102のときも分かるよね", nextRoute: "try_102" },
-        { text: "これ、どこまでも続けられそう……", nextRoute: "keep_going" }
+        { text: "もしかして9→10もできる？", nextRoute: "try_9" },
+        { text: "もっと調べたい！", nextRoute: "part3" }
       ]
     }
   ],
 
 
   // ========================================
-  // 5. 終わらない体験（ループ）
+  // Part3：もっと調べる［全部1つずつ］［文字を使う］
   // ========================================
-  keep_going: [
-    {
-      name: "うさこ",
-      text: "102が分かれば103、103が分かれば104……",
-      speaker: "usako",
-      showImgId: "img-usako-normal",
-      posClass: "right-chara",
-      popupImg: "induction_chain"
-    },
+  part3: [
     {
       name: "先生",
-      text: "じゃあ、103もやってみる？",
+      text: "じゃあ、ほかの数も全部確かめたいね。どうやって調べる？",
       speaker: "usagi",
       showImgId: "img-usagi-happy",
       posClass: "center-chara",
+      popupImg: "ind_chain",
       choices: [
-        { text: "103もやる！", nextRoute: "loop_more" },
-        { text: "待って、毎回同じことしてない？", nextRoute: "discover_pattern" }
+        { text: "全部1つずつ調べる", nextRoute: "loop_more" },
+        { text: "文字を使う", nextRoute: "discover_pattern" }
       ]
     }
   ],
@@ -502,9 +350,9 @@ window.storyFlow["math-induction"] = {
   loop_more: [
     {
       name: "",
-      text: "（足して、くくって……できた！）",
+      text: "（前の答えに足して、くくって……できた！）",
       speaker: "none",
-      popupImg: "induction_chain"
+      popupImg: "ind_chain"
     },
     {
       name: "先生",
@@ -526,10 +374,6 @@ window.storyFlow["math-induction"] = {
     }
   ],
 
-
-  // ========================================
-  // 6. 発見：数字だけが変わる → □ → k
-  // ========================================
   discover_pattern: [
     {
       name: "うさこ",
@@ -540,56 +384,19 @@ window.storyFlow["math-induction"] = {
     },
     {
       name: "先生",
-      text: "じゃあ、いままでの計算を並べてみよう。",
+      text: "じゃあ、いままでの計算を並べてみよう。違うところはどこかな？",
       speaker: "usagi",
       showImgId: "img-usagi-happy",
       posClass: "left-chara",
-      popupImg: "induction_compare"
-    },
-    {
-      name: "先生",
-      text: "この3つ、違うところはどこかな？",
-      speaker: "usagi",
-      showImgId: "img-usagi-happy",
-      posClass: "center-chara",
-      popupImg: "induction_compare",
-      choices: [
-        { text: "数字だけ違う", nextRoute: "pattern_ok" },
-        { text: "全部ちがう計算に見える", nextRoute: "pattern_ng" }
-      ]
-    }
-  ],
-
-  pattern_ng: [
-    {
-      name: "先生",
-      text: "変わっているところに色をつけてみたよ。",
-      speaker: "usagi",
-      showImgId: "img-usagi-happy",
-      posClass: "left-chara",
-      popupImg: "induction_compare_color"
+      popupImg: "ind_compare"
     },
     {
       name: "うさこ",
-      text: "あれ？ 足して、くくって……やり方は全部同じだ。色がついてるのは数字だけ！",
-      speaker: "usako",
-      showImgId: "img-usako-shocked",
-      posClass: "right-chara",
-      popupImg: "induction_compare_color",
-      choices: [
-        { text: "数字だけ違う！", nextRoute: "pattern_ok" }
-      ]
-    }
-  ],
-
-  pattern_ok: [
-    {
-      name: "うさこ",
-      text: "計算の形はずっと同じで、変わってるのは数字だけなんだ。",
+      text: "足して、くくって……やり方は全部同じ。変わってるのは数字だけだ！",
       speaker: "usako",
       showImgId: "img-usako-epiphany",
       posClass: "right-chara",
-      popupImg: "induction_compare_color"
+      popupImg: "ind_compare"
     },
     {
       name: "先生",
@@ -597,284 +404,354 @@ window.storyFlow["math-induction"] = {
       speaker: "usagi",
       showImgId: "img-usagi-happy",
       posClass: "left-chara",
-      popupImg: "induction_box"
+      popupImg: "ind_box"
     },
     {
       name: "",
       text: "□×(□＋1)/2 ＋ (□＋1) ＝ (□＋1)×(□＋2)/2",
       speaker: "none",
-      popupImg: "induction_box"
+      popupImg: "ind_box"
     },
     {
       name: "うさこ",
-      text: "□に99を入れても、100を入れても、1億を入れても成り立つ……",
-      speaker: "usako",
-      showImgId: "img-usako-normal",
-      posClass: "right-chara",
-      popupImg: "induction_box"
-    },
-    {
-      name: "うさこ",
-      text: "これを1回書けば、全部の数をいっぺんに確かめたことになる！",
+      text: "□に10を入れても、100を入れても、1億を入れても成り立つ。1回書けば全部だ！",
       speaker: "usako",
       showImgId: "img-usako-epiphany",
       posClass: "right-chara",
-      popupImg: "induction_box"
+      popupImg: "ind_box"
     },
     {
       name: "先生",
-      text: "そう！ □だと書きにくいから、名前をつけよう。ふつうは「k」って書くんだ。",
+      text: "□だと書きにくいから、名前をつけよう。ふつうは「k」って書くんだ。",
       speaker: "usagi",
       showImgId: "img-usagi-epiphany",
       posClass: "left-chara",
-      popupImg: "induction_k_step"
+      popupImg: "ind_k"
     },
     {
       name: "うさこ",
-      text: "文字って、「どの数でもいいよ」っていう目印だったんだ！",
+      text: "文字って、「どの数でもいいよ」っていう目印なんだね！",
       speaker: "usako",
       showImgId: "img-usako-epiphany",
       posClass: "right-chara",
-      popupImg: "induction_k_step"
+      popupImg: "ind_k"
     },
     {
       name: "先生",
-      text: "じゃあ確認。この式の k(k＋1)/2 のところは、何だったかな？",
+      text: "ここでノートの手順②をもう一回見てみよう。",
+      speaker: "usagi",
+      showImgId: "img-usagi-happy",
+      posClass: "left-chara",
+      popupImg: "note_step2"
+    },
+    {
+      name: "先生",
+      text: "「P(k)が真と仮定する」って書いてあるね。この「仮定する」の意味、分かる？",
       speaker: "usagi",
       showImgId: "img-usagi-happy",
       posClass: "center-chara",
-      popupImg: "induction_k_assume",
+      popupImg: "note_step2",
       choices: [
-        { text: "kまでの和（分かってる部分）", nextRoute: "k_role_ok" },
-        { text: "証明したい公式", nextRoute: "k_role_ng" }
-      ]
-    }
-  ],
-
-  k_role_ng: [
-    {
-      name: "先生",
-      text: "形は同じだけど、役目がちがうよ。101のときの 100×101/2 を思い出して。",
-      speaker: "usagi",
-      showImgId: "img-usagi-happy",
-      posClass: "left-chara",
-      popupImg: "induction_101_a"
-    },
-    {
-      name: "うさこ",
-      text: "あれは公式を使ったんじゃなくて、ひとつ前で「分かってた」部分だ！",
-      speaker: "usako",
-      showImgId: "img-usako-epiphany",
-      posClass: "right-chara",
-      choices: [
-        { text: "kまでの和（分かってる部分）", nextRoute: "k_role_ok" }
-      ]
-    }
-  ],
-
-  k_role_ok: [
-    {
-      name: "先生",
-      text: "そう。だから「n＝kのとき成り立つと仮定する」は、「kまでは分かってる」って意味なんだ。",
-      speaker: "usagi",
-      showImgId: "img-usagi-happy",
-      posClass: "left-chara",
-      popupImg: "induction_k_assume"
-    },
-    {
-      name: "うさこ",
-      text: "kで分かってれば、k＋1でも分かる。どの数でも、次へ進めるってことだね！",
-      speaker: "usako",
-      showImgId: "img-usako-epiphany",
-      posClass: "right-chara",
-      choices: [
-        { text: "最初の計算を思い出す", nextRoute: "return_to_10" }
+        { text: "kのときは正しいって決めつけること", nextRoute: "assume_decide" },
+        { text: "証明したい式を使うこと", nextRoute: "assume_formula" },
+        { text: "もし、kまでが分かってたら、ってこと", nextRoute: "assume_ok" }
       ]
     }
   ],
 
 
   // ========================================
-  // 7. 最初の10→11に戻る
+  // Part3続き：「仮定する」を突き詰める
   // ========================================
-  return_to_10: [
+  assume_decide: [
     {
       name: "先生",
-      text: "最初の計算、覚えてる？ 10までの和が55と分かっていたから、11までの和を求められたよね。",
+      text: "決めつけちゃうと、ズルっぽいよね。11を確かめたときを思い出して。",
       speaker: "usagi",
       showImgId: "img-usagi-happy",
       posClass: "left-chara",
-      popupImg: "induction_warm"
+      popupImg: "ind_11_a"
+    },
+    {
+      name: "先生",
+      text: "「10までが分かってたら、11も分かる」って計算したよね。10が正しいって、決めつけたかな？",
+      speaker: "usagi",
+      showImgId: "img-usagi-happy",
+      posClass: "left-chara",
+      popupImg: "ind_11_a"
     },
     {
       name: "うさこ",
-      text: "うん！55に11を足したんだった！",
+      text: "決めつけてはいない……。「もし10が分かってたら」って、使っただけ！",
+      speaker: "usako",
+      showImgId: "img-usako-epiphany",
+      posClass: "right-chara",
+      choices: [
+        { text: "「もし」ってことか！", nextRoute: "assume_ok" }
+      ]
+    }
+  ],
+
+  assume_formula: [
+    {
+      name: "先生",
+      text: "それは、さっき「使ったらダメ」って言ったやつだね。",
+      speaker: "usagi",
+      showImgId: "img-usagi-happy",
+      posClass: "left-chara"
+    },
+    {
+      name: "先生",
+      text: "k(k＋1)/2 のところは、公式じゃなくて「kまでの和」。11のときの 10×11/2 と同じ役目だよ。",
+      speaker: "usagi",
+      showImgId: "img-usagi-happy",
+      posClass: "left-chara",
+      popupImg: "ind_k"
+    },
+    {
+      name: "うさこ",
+      text: "あ、あれは「10までが分かってたら」っていう前提で使った部分だ！",
+      speaker: "usako",
+      showImgId: "img-usako-epiphany",
+      posClass: "right-chara",
+      choices: [
+        { text: "「もし」ってことか！", nextRoute: "assume_ok" }
+      ]
+    }
+  ],
+
+  assume_ok: [
+    {
+      name: "先生",
+      text: "そう！「仮定する」は「もし〜だったら」。kが正しいと言ってるんじゃなくて、「もしkまでが分かってたら、k＋1も分かる」っていう、つながりを確かめてるんだ。",
+      speaker: "usagi",
+      showImgId: "img-usagi-epiphany",
+      posClass: "left-chara",
+      popupImg: "ind_k"
+    },
+    {
+      name: "うさこ",
+      text: "ドミノでいうと、「1枚倒れたら、次も倒れる」並べ方になってるか、ってこと？",
       speaker: "usako",
       showImgId: "img-usako-normal",
       posClass: "right-chara",
-      popupImg: "induction_warm"
+      popupImg: "note_full"
     },
     {
       name: "先生",
-      text: "あれは、k＝10 のときの「k→k＋1」だったんだよ。最初の計算を、どんな数でもできるようにしたんだね。",
+      text: "その通り！手順②は、ドミノの「並べ方」のチェックなんだ。",
+      speaker: "usagi",
+      showImgId: "img-usagi-happy",
+      posClass: "left-chara"
+    },
+    {
+      name: "うさこ",
+      text: "じゃあ……kが本当に正しいかは、まだ確かめてないってこと？",
+      speaker: "usako",
+      showImgId: "img-usako-shocked",
+      posClass: "right-chara",
+      choices: [
+        { text: "……あれ？", nextRoute: "part4" }
+      ]
+    }
+  ],
+
+
+  // ========================================
+  // Part4：大事なこと忘れてるよね → 手順①
+  // ========================================
+  part4: [
+    {
+      name: "先生",
+      text: "鋭い！大事なこと、忘れてるよね。",
       speaker: "usagi",
       showImgId: "img-usagi-epiphany",
       posClass: "left-chara"
     },
     {
-      name: "うさこ",
-      text: "ただの足し算だと思ってたのに、ずっと使える考え方につながってたんだ！",
-      speaker: "usako",
-      showImgId: "img-usako-epiphany",
-      posClass: "right-chara"
+      name: "先生",
+      text: "並べ方が完璧でも、誰かが一番初めの計算を確かめないといけないよね。",
+      speaker: "usagi",
+      showImgId: "img-usagi-happy",
+      posClass: "left-chara"
     },
-
-
-  // ========================================
-  // 8. 最初の一つを確かめる
-  // ========================================
     {
       name: "先生",
-      text: "でも、もう一つ必要なことがあるよ。k から k＋1 へ進めるとしても、最初はどこから始めればいい？",
+      text: "さっきは、僕が n＝10 のときを地道に確かめたけど……",
+      speaker: "usagi",
+      showImgId: "img-usagi-happy",
+      posClass: "left-chara",
+      popupImg: "ind_10"
+    },
+    {
+      name: "うさこ",
+      text: "でも、10は9から分かったよね。9は8から、8は7から……",
+      speaker: "usako",
+      showImgId: "img-usako-normal",
+      posClass: "right-chara",
+      popupImg: "ind_back"
+    },
+    {
+      name: "先生",
+      text: "じゃあ、どこまでさかのぼればいい？",
       speaker: "usagi",
       showImgId: "img-usagi-happy",
       posClass: "center-chara",
+      popupImg: "ind_back",
       choices: [
-        { text: "最初の自然数 n＝1 を確かめる", nextRoute: "base_case_ok" },
-        { text: "n＝100 を確かめる", nextRoute: "base_case_retry" }
+        { text: "n＝1 まで", nextRoute: "base_ok" },
+        { text: "n＝10 で十分", nextRoute: "base_ng_10" },
+        { text: "どこまでも終わらない", nextRoute: "base_ng_endless" }
       ]
     }
   ],
 
-  base_case_retry: [
+  base_ng_10: [
     {
       name: "先生",
-      text: "100は途中の数だね。そこから先へは進めても、1から99までが正しいとは言えない。自然数の一番最初から始めよう。",
+      text: "10から先は、つながりで分かるね。でも、1から9は？",
       speaker: "usagi",
       showImgId: "img-usagi-happy",
       posClass: "left-chara",
-      popupImg: "induction_chain"
+      popupImg: "ind_back"
     },
     {
       name: "うさこ",
-      text: "一番最初……n＝1 だ！",
+      text: "あ、1から9が抜けちゃう！もっと前からだ。",
+      speaker: "usako",
+      showImgId: "img-usako-shocked",
+      posClass: "right-chara",
+      choices: [
+        { text: "n＝1 まで！", nextRoute: "base_ok" }
+      ]
+    }
+  ],
+
+  base_ng_endless: [
+    {
+      name: "先生",
+      text: "後ろはどこまでも続くけど、前はどうかな？自然数っていくつから始まる？",
+      speaker: "usagi",
+      showImgId: "img-usagi-happy",
+      posClass: "left-chara",
+      popupImg: "ind_back"
+    },
+    {
+      name: "うさこ",
+      text: "1からだ！前には、ちゃんと終わりがある！",
       speaker: "usako",
       showImgId: "img-usako-epiphany",
       posClass: "right-chara",
       choices: [
-        { text: "n＝1 を確かめる", nextRoute: "base_case_ok" }
+        { text: "n＝1 まで！", nextRoute: "base_ok" }
       ]
     }
   ],
 
-  base_case_ok: [
+  base_ok: [
     {
       name: "うさこ",
-      text: "n＝1 なら、左辺は1。右辺も 1×(1＋1)÷2＝1。ちゃんと成り立つね！",
+      text: "もしかして……これを繰り返せば、n＝1 のときを確かめるだけでいいんじゃない？",
       speaker: "usako",
       showImgId: "img-usako-epiphany",
+      posClass: "right-chara",
+      popupImg: "ind_back"
+    },
+    {
+      name: "うさこ",
+      text: "n＝1 なら、左辺は1。右辺も 1×2÷2＝1。成り立つ！",
+      speaker: "usako",
+      showImgId: "img-usako-normal",
       posClass: "right-chara"
     },
     {
       name: "先生",
-      text: "最初の1つが正しい。そして、どの数でも、正しければ次の数も正しい。だから……",
+      text: "そう、それが手順①なんだ！",
       speaker: "usagi",
-      showImgId: "img-usagi-happy",
+      showImgId: "img-usagi-epiphany",
       posClass: "left-chara",
-      popupImg: "induction_chain",
+      popupImg: "note_step1",
       bgm: "fraita"
     },
     {
       name: "うさこ",
-      text: "1がOKなら2もOK、2がOKなら3もOK……全部の自然数で成り立つんだ！",
+      text: "じゃあ、先生が10まで地道に足したのって……",
       speaker: "usako",
-      showImgId: "img-usako-epiphany",
-      posClass: "right-chara",
-      popupImg: "induction_chain"
-    },
-
-
-  // ========================================
-  // 9. 自分の言葉で確認
-  // ========================================
-    {
-      name: "先生",
-      text: "最後に確認！数学的帰納法で証明するのに必要なのは、どの2つだったかな？",
-      speaker: "usagi",
-      showImgId: "img-usagi-happy",
-      posClass: "center-chara",
-      choices: [
-        { text: "最初の一つが正しい／kならk＋1も正しい", nextRoute: "check_ok" },
-        { text: "100と101で正しい", nextRoute: "check_retry" },
-        { text: "いくつかの数で正しい", nextRoute: "check_retry" }
-      ]
-    }
-  ],
-
-  check_retry: [
-    {
-      name: "先生",
-      text: "具体的な数をいくつか確かめるだけでは、無限に続く全部の数については言えないね。「最初の一つ」と「次へつなぐ仕組み」を思い出そう。",
-      speaker: "usagi",
-      showImgId: "img-usagi-happy",
-      posClass: "left-chara",
-      popupImg: "induction_chain",
-      choices: [
-        { text: "もう一回えらぶ", nextRoute: "check_again" }
-      ]
-    }
-  ],
-
-  check_again: [
-    {
-      name: "先生",
-      text: "数学的帰納法で証明するのに必要なのは、どの2つ？",
-      speaker: "usagi",
-      showImgId: "img-usagi-happy",
-      posClass: "center-chara",
-      choices: [
-        { text: "最初の一つが正しい／kならk＋1も正しい", nextRoute: "check_ok" },
-        { text: "100と101で正しい", nextRoute: "check_retry" },
-        { text: "いくつかの数で正しい", nextRoute: "check_retry" }
-      ]
-    }
-  ],
-
-  check_ok: [
-    {
-      name: "うさこ",
-      text: "最初の一つが正しいこと。そして、ある数で正しければ、その次でも正しいこと！",
-      speaker: "usako",
-      showImgId: "img-usako-epiphany",
-      posClass: "right-chara",
-      popupImg: "induction_summary"
-    },
-    {
-      name: "先生",
-      text: "その2つを示せば、すべての自然数で成り立つと分かる。これが数学的帰納法だよ。",
-      speaker: "usagi",
-      showImgId: "img-usagi-epiphany",
-      posClass: "left-chara",
-      popupImg: "induction_summary"
-    },
-
-
-  // ========================================
-  // 10. まとめ
-  // ========================================
-    {
-      name: "うさこ",
-      text: "最初は10から11を計算しただけだったのに、無限に続く数を証明する考え方につながったんだね。",
-      speaker: "usako",
-      showImgId: "img-usako-epiphany",
+      showImgId: "img-usako-shocked",
       posClass: "right-chara"
     },
     {
       name: "先生",
-      text: "分かってるものを使って、次を確かめる。数を一つずつ調べる代わりに、文字で「どんな数でも」を表したんだ。",
+      text: "……実は、いらなかったね（笑）",
       speaker: "usagi",
       showImgId: "img-usagi-happy",
-      posClass: "left-chara"
+      posClass: "left-chara",
+      choices: [
+        { text: "ノートで整理する", nextRoute: "summary" }
+      ]
+    }
+  ],
+
+
+  // ========================================
+  // Part4続き：整理 → しっかり書く
+  // ========================================
+  summary: [
+    {
+      name: "先生",
+      text: "もう一回、ノートを見てみよう。",
+      speaker: "usagi",
+      showImgId: "img-usagi-happy",
+      posClass: "left-chara",
+      popupImg: "note_full"
+    },
+    {
+      name: "うさこ",
+      text: "手順①は、1枚目が倒れること（n＝1で成り立つ）。",
+      speaker: "usako",
+      showImgId: "img-usako-epiphany",
+      posClass: "right-chara",
+      popupImg: "note_full"
+    },
+    {
+      name: "うさこ",
+      text: "手順②は、「もしkまでが分かってたら、k＋1も分かる」っていうつながり。",
+      speaker: "usako",
+      showImgId: "img-usako-epiphany",
+      posClass: "right-chara",
+      popupImg: "note_full"
+    },
+    {
+      name: "うさこ",
+      text: "だから手順③、全部倒れる！最初は呪文だったのに、ちゃんと読める……！",
+      speaker: "usako",
+      showImgId: "img-usako-shocked",
+      posClass: "right-chara",
+      popupImg: "note_full"
+    },
+    {
+      name: "先生",
+      text: "最後に、答案をしっかり書くとこうなるよ。体験した順番に書くだけ。",
+      speaker: "usagi",
+      showImgId: "img-usagi-happy",
+      posClass: "left-chara",
+      popupImg: "ind_answer"
+    },
+    {
+      name: "先生",
+      text: "[1] で n＝1 を確かめて、[2] で「n＝kのとき成り立つと仮定すると」と書いて、11のときと同じ計算をkでやるんだ。",
+      speaker: "usagi",
+      showImgId: "img-usagi-happy",
+      posClass: "left-chara",
+      popupImg: "ind_answer"
+    },
+    {
+      name: "うさこ",
+      text: "答案って、さっきの体験をそのまま書いただけなんだ！",
+      speaker: "usako",
+      showImgId: "img-usako-epiphany",
+      posClass: "right-chara",
+      popupImg: "ind_answer"
     },
     {
       name: "うさこ",
@@ -886,7 +763,7 @@ window.storyFlow["math-induction"] = {
     },
     {
       name: "うさこ",
-      text: "他にもやってみよ！",
+      text: "ノートのほかの例も、やってみよ！",
       speaker: "usako",
       showImgId: "img-usako-epiphany",
       posClass: "center-chara",
